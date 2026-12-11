@@ -271,6 +271,222 @@ h2{margin:10px 0 6px}
  #rel.r2 .apag{page:r2pais;break-before:page;border:0;padding:0;margin:0;overflow:visible}
  #rel.r2 table.tgantt{min-width:0}
 }
+/* ================= menu lateral (igual à organização do RL Orçamentos) ================= */
+#app:not(.oculto){display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh;background:linear-gradient(to right,#0B2B40 220px,var(--fundo) 220px)}
+#app.recolhido:not(.oculto){grid-template-columns:58px minmax(0,1fr);background:linear-gradient(to right,#0B2B40 58px,var(--fundo) 58px)}
+#lat{background:#0B2B40;color:#C9D6DF;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto;z-index:6}
+#lat .marca{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
+#lat .marca .q{width:30px;height:30px;border-radius:7px;background:#fff;color:#0B2B40;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+#lat .marca small{display:block;font-weight:400;font-size:11px;color:#9FB3C1}
+#lat nav#abas{position:static;display:flex;flex-direction:column;gap:2px;padding:4px 8px;background:none;border:0;overflow:visible;top:auto}
+#lat .grp{font-size:10.5px;letter-spacing:.08em;color:#8FA6B5;padding:12px 8px 4px;text-transform:uppercase;white-space:nowrap}
+#lat nav#abas button{display:flex;align-items:center;gap:10px;border:0;border-radius:7px;background:none;color:#D5E0E7;padding:8px 10px;text-align:left;font-size:14px;cursor:pointer;white-space:nowrap;border-bottom:0;min-height:38px}
+#lat nav#abas button:hover{background:#13405C}
+#lat nav#abas button.on{background:#005A8A;color:#fff;font-weight:600}
+#lat nav#abas button .ic{width:22px;text-align:center;flex:none}
+#lat nav#abas button.breve{opacity:.55;cursor:default}
+#lat nav#abas button.breve:hover{background:none}
+#lat nav#abas button .tg{margin-left:auto;font-size:10px;border:1px solid #8FA6B5;border-radius:8px;padding:0 5px;color:#C9D6DF}
+#lat .rodlat{margin-top:auto;padding:8px;display:flex;flex-direction:column;gap:2px;border-top:1px solid #1D4560}
+#lat .rodlat button{display:flex;align-items:center;gap:10px;border:0;background:none;color:#D5E0E7;padding:7px 10px;border-radius:7px;cursor:pointer;font-size:13.5px;text-align:left;white-space:nowrap}
+#lat .rodlat button:hover{background:#13405C}
+#lat .rodlat .at{font-size:11px;color:#9FB3C1;padding:6px 10px 2px;line-height:1.35}
+#lat .rodlat .at::before{content:"● ";color:#4C9BD6}
+#app.recolhido #lat .tx,#app.recolhido #lat .grp,#app.recolhido #lat .marca span,#app.recolhido #lat .rodlat .at,#app.recolhido #lat .tg{display:none}
+#dir{min-width:0;background:var(--fundo)}
+#dir .topo2{display:flex;align-items:center;gap:10px;padding:12px 16px 0;flex-wrap:wrap}
+#dir .topo2 h1{font-size:19px;margin:0;color:var(--texto)}
+main#conteudo{max-width:1400px}
+@media (max-width:760px){
+ #app:not(.oculto),#app.recolhido:not(.oculto){grid-template-columns:52px minmax(0,1fr);background:linear-gradient(to right,#0B2B40 52px,var(--fundo) 52px)}
+ #lat .tx,#lat .grp,#lat .marca span,#lat .rodlat .at,#lat .tg{display:none}
+ #lat nav#abas button,#lat .rodlat button{padding:8px 6px;justify-content:center}
+}
+@media print{#lat,#dir .topo2{display:none!important}#app:not(.oculto){display:block;background:none}}
+/* ================= Dashboard ================= */
+.dbar{background:#fff;border:1px solid var(--borda);border-radius:8px;padding:8px 10px;margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dbar .seg{display:inline-flex;border:1px solid var(--borda);border-radius:6px;overflow:hidden}
+.dbar .seg button{border:0;border-right:1px solid var(--borda);background:#fff;padding:6px 11px;cursor:pointer}
+.dbar .seg button:last-child{border-right:0}.dbar .seg button.on{background:#005A8A;color:#fff}
+.dbar select,.dbar input{padding:5px 7px;border:1px solid var(--borda);border-radius:5px;background:#fff}
+.dbar label{font-size:12.5px;color:var(--t2);display:flex;gap:5px;align-items:center}
+.dgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ind{background:#fff;border:1px solid var(--borda);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-height:150px;break-inside:avoid}
+.ind.t1{grid-column:span 2}.ind.t2{grid-column:span 3}.ind.t3{grid-column:span 6}
+.ind h4{margin:0;font-size:13.5px;display:flex;gap:6px;align-items:center}
+.ind h4 .i{margin-left:auto;color:var(--t2);cursor:help;font-weight:400;border:1px solid var(--borda);border-radius:50%;width:18px;height:18px;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.ind .big{font-size:28px;font-weight:700}
+.ind .sd{color:var(--t2);font-size:13px;margin:auto 0}
+.delta{font-size:12.5px;display:inline-flex;gap:4px;align-items:center;border:1px solid #22303A;border-radius:10px;padding:1px 8px}
+.delta.bom{background:#DBEBF8;color:#0B3D66}.delta.ruim{background:#FCE3CC;color:#8A3D00}.delta.neu{background:#ECEEF1;color:#33414D}
+.dleg{display:flex;gap:12px;font-size:12px;color:var(--t2);flex-wrap:wrap}.dleg i{display:inline-block;width:14px;height:10px;vertical-align:middle;margin-right:4px}
+.bh{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12.5px;margin:3px 0}
+.bh span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bh .tr{height:13px;background:#EEF1F3;border-radius:3px;position:relative}
+.bh .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.dexp{font-size:11.5px;color:var(--t2)}
+.gav{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100%;background:#fff;border-left:1px solid var(--borda);box-shadow:-10px 0 30px rgba(0,0,0,.15);z-index:30;display:flex;flex-direction:column}
+.gav .cab{padding:12px 14px;border-bottom:1px solid var(--borda);display:flex;align-items:center;gap:8px}
+.gav .corpo{flex:1;overflow:auto;padding:10px 14px}
+.gav .rod{padding:10px 14px;border-top:1px solid var(--borda);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.gi{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:6px 4px;border-bottom:1px solid #EEF1F3;font-size:13px}
+.gi .d{font-size:11.5px;color:var(--t2)}
+.gi.agu{opacity:.6}
+.gi .ag{font-size:10.5px;border:1px solid #8A3D00;color:#8A3D00;background:#FCE3CC;border-radius:8px;padding:0 6px;white-space:nowrap}
+.ggrp{font-size:12px;font-weight:700;color:var(--t2);margin:12px 0 2px;text-transform:uppercase;letter-spacing:.3px}
+.gav .seg{display:inline-flex;border:1px solid var(--borda);border-radius:6px;overflow:hidden;margin:8px 14px 0;align-self:flex-start}
+.gav .seg button{border:0;border-right:1px solid var(--borda);background:#fff;padding:6px 12px;cursor:pointer}
+.gav .seg button:last-child{border-right:0}.gav .seg button.on{background:#005A8A;color:#fff}
+.dtit-imp{display:none}
+@media (max-width:900px){.dgrid{grid-template-columns:1fr}.ind.t1,.ind.t2,.ind.t3{grid-column:auto}}
+@media print{
+ .dashcorpo{page:r2}
+ .dashcorpo .dbar,.dashcorpo .nao-imprime,.gav{display:none!important}
+ .dtit-imp{display:block;font:700 14pt Arial;margin:0 0 6px}
+ .dtit-imp span{display:block;font:400 10pt Arial;color:#5A6570}
+ .dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ind.t1,.ind.t2{grid-column:span 1}.ind.t3{grid-column:span 2}
+ .ind{box-shadow:none}
+}
+/* ================= Exportar para o Project ================= */
+.pjw{display:grid;grid-template-columns:310px minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:900px){.pjw{grid-template-columns:1fr}}
+.pjw .card{min-width:0;padding:14px}
+.pjw h3{font-size:12.5px;margin:14px 0 6px;color:var(--t2);text-transform:uppercase;letter-spacing:.03em}
+.pjw label.op{display:flex;gap:7px;align-items:center;margin:5px 0;cursor:pointer}
+.pjw select,.pjw input[type=date],.pjw input[type=month]{border:1px solid var(--borda);border-radius:6px;padding:6px 8px;width:100%}
+.pjw .cont{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pjw .cont div{background:#DBEBF8;border:1px solid #22303A;border-radius:8px;padding:6px 10px;font-size:12.5px}
+.pjw .cont b{font-size:16px;display:block}
+.pjw .avs{background:#FCE3CC;border:1px solid #22303A;border-radius:8px;padding:8px 10px;font-size:12.5px;margin-top:10px}
+.pjw .gw{overflow:auto;border:1px solid #22303A;border-radius:6px;max-height:560px;background:#fff}
+.pjw table.g{border-collapse:collapse;font-size:12.5px;white-space:nowrap;width:auto}
+.pjw table.g th{position:sticky;top:0;background:#E9EDF1;border-bottom:1px solid #22303A;padding:5px 6px;text-align:left;z-index:2}
+.pjw table.g td{border-bottom:1px solid #E3E7EB;padding:3px 6px;height:24px}
+.pjw table.g td.num{text-align:right}
+.pjw tr.s1 td{font-weight:700;background:#F1F5F9}.pjw tr.s2 td{font-weight:600}
+.pjw td.nome{max-width:330px;overflow:hidden;text-overflow:ellipsis}
+.pjw td.bar{padding:0;position:relative}
+.pjw .b{position:absolute;top:5px;height:11px;border:1px solid #22303A;border-radius:2px}
+.pjw .b.c{background:#1F4E89}.pjw .b.a{background:#4C9BD6}.pjw .b.f{background:#D5D9DE}
+.pjw .b.r{height:5px;top:9px;background:#22303A;border-radius:0}
+.pjw .atr{position:absolute;top:5px;height:11px;border:1px solid #22303A;background:repeating-linear-gradient(45deg,#F28E2B 0 3px,#fff 3px 6px)}
+.pjw .base{position:absolute;top:18px;height:3px;background:#AEB6BF}
+.pjw .hoje{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed #E07B1F}
+.pjw .sem{position:absolute;top:0;bottom:0;border-left:1px solid #EEF0F2}
+.pjw .leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:8px 0}
+.pjw .leg i{display:inline-block;width:18px;height:10px;border:1px solid #22303A;vertical-align:middle;margin-right:4px}
+.pjw .abas2{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}
+.pjw .abas2 button{border:1px solid #22303A;background:#fff;border-radius:6px 6px 0 0;padding:6px 12px;cursor:pointer}
+.pjw .abas2 button.on{background:#005A8A;color:#fff}
+.pjw textarea{width:100%;height:420px;font-family:Consolas,monospace;font-size:11.5px;border:1px solid #22303A;border-radius:6px}
+.pjw .chip{display:inline-block;font-size:11px;border:1px solid #22303A;border-radius:10px;padding:0 6px;margin-left:4px;background:#fff;font-weight:400}
+/* ================= RL Links ================= */
+.lkpasta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#FCE3CC;border:1px solid #22303A;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:6px}
+.lkpasta.ok{background:#DBEBF8}
+.lkabas{display:flex;gap:4px;border-bottom:1px solid var(--borda);margin:6px 0 10px;flex-wrap:wrap}
+.lkabas button{border:0;background:none;padding:8px 12px;border-bottom:3px solid transparent;cursor:pointer;color:var(--t2)}
+.lkabas button.on{border-bottom-color:#005A8A;color:#005A8A;font-weight:600}
+.lkgrid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:900px){.lkgrid{grid-template-columns:1fr}}
+/* botões balanceados: mesma largura e altura */
+.lkgrade{display:grid;gap:6px;margin:8px 0}
+.lkgrade.g2{grid-template-columns:repeat(2,1fr)}.lkgrade.g3{grid-template-columns:repeat(3,1fr)}.lkgrade.g4{grid-template-columns:repeat(4,1fr)}.lkgrade.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1100px){.lkgrade.g5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.lkgrade.g4,.lkgrade.g5{grid-template-columns:repeat(2,1fr)}}
+.lkgrade .btn{width:100%;min-height:36px;justify-content:center;text-align:center;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lkgrade .btn[disabled],.btn[disabled]{opacity:.45;cursor:default}
+.lklista>input{width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid var(--borda);border-radius:6px;margin-bottom:4px}
+.lkit{border:1px solid var(--borda);border-radius:7px;padding:7px 9px;margin:5px 0;cursor:pointer;display:flex;gap:8px;align-items:flex-start;font-size:13px;background:#fff}
+.lkit>div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.lkit:hover{background:#F4F8FA}.lkit.on{border-color:#005A8A;box-shadow:inset 3px 0 0 #005A8A;background:#EEF5FB}
+.lkmini{display:flex;height:6px;background:#E3E8EC;border-radius:3px;overflow:hidden;margin:3px 0}
+.lkcabf h2{margin:0 0 6px}
+.lkcampos{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 14px;font-size:13px}
+.lkcampos div{display:flex;flex-direction:column;min-width:0}.lkcampos .w{grid-column:1/-1}.lkcampos a{overflow-wrap:anywhere}
+.lkcampos span{font-size:11px;color:var(--t2);text-transform:uppercase;letter-spacing:.03em}
+@media(max-width:700px){.lkcampos{grid-template-columns:repeat(2,1fr)}}
+.lkres{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.lkres span{border:1px solid var(--borda);border-radius:6px;padding:3px 8px;font-size:12.5px;background:#F7F9FA}
+.lkleg{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;margin:4px 0}
+.lkleg span{display:flex;align-items:center;gap:5px}
+.lkleg i{font-style:normal;font-weight:700;font-size:11px;min-width:30px;height:20px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #22303A;border-radius:4px}
+.lkcols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media(max-width:1100px){.lkcols{grid-template-columns:1fr}}
+.lkd{display:flex;align-items:center;gap:8px;padding:5px 4px;border-bottom:1px solid #EDF0F2}
+.lkd .nm{flex:1;font-size:13.5px;min-width:0}
+.lkd.e-na .nm{color:#8A949C}
+.seg{display:grid;grid-template-columns:repeat(4,44px) 46px;gap:4px}
+.seg button{height:30px;border:1px solid #C3CAD0;background:#fff;border-radius:6px;font-weight:700;font-size:12px;color:#5B6770;cursor:pointer;padding:0}
+.seg button:hover{border-color:#22303A}
+.seg button.as{margin-left:4px}
+.seg button.as.on{background:#24527A;color:#fff;border-color:#22303A}
+.lkh3{margin:16px 0 6px;font-size:15px}
+.lkrev{border:1px solid var(--borda);border-radius:8px;padding:8px 10px;margin:6px 0;background:#fff}
+.lkrevc{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lkrev ul{margin:6px 0 0 18px;padding:0;font-size:13px}
+.lkanotv{background:#F4F7F9;border-radius:6px;padding:5px 8px;margin-top:6px;font-size:13px;white-space:pre-wrap}
+.lkbarra{display:grid;grid-template-columns:200px 1fr 90px;gap:8px;align-items:center;margin:6px 0;font-size:13px;cursor:pointer}
+.lkbarra>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lkbarra>div{display:flex;height:16px;border:1px solid #22303A;border-radius:4px;overflow:hidden;background:#E3E8EC}
+.lkgl{border:1px solid var(--borda);border-radius:8px;max-height:380px;overflow:auto;margin-top:6px}
+.lkgl label{display:flex;gap:8px;align-items:center;padding:5px 9px;border-bottom:1px solid #EDF0F2;font-size:13.5px;cursor:pointer}
+.lkgl label:hover{background:#F4F8FA}
+.lkaddl{gap:6px;margin-top:6px}.lkaddl input{flex:1;padding:7px 8px;border:1px solid var(--borda);border-radius:6px}
+.lkov{position:fixed;inset:0;background:rgba(20,40,55,.45);z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:30px 10px;overflow:auto}
+.lkmodal{background:#fff;border-radius:10px;padding:16px 18px;width:100%;max-width:600px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.lkf{display:flex;flex-direction:column;gap:3px;margin:7px 0;flex:1;font-size:13px}
+.lkf>span{color:var(--t2)}
+.lkf input,.lkf select,.lkf textarea{padding:7px 8px;border:1px solid var(--borda);border-radius:6px;font:inherit;width:100%;box-sizing:border-box}
+.lk2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lkchk{display:flex;gap:8px;align-items:center;font-size:13px;margin:8px 0}
+.lkrevl{border:1px solid var(--borda);border-radius:8px;max-height:300px;overflow:auto}
+.lkrevl>div{padding:5px 9px;border-bottom:1px solid #EDF0F2;font-size:13.5px}
+.lkrevl>div.on{background:#FBE9E7}
+.lkrevl label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.lkrevl input[data-rn]{margin:4px 0 2px 24px;width:calc(100% - 24px);padding:5px 7px;border:1px solid var(--borda);border-radius:5px;box-sizing:border-box}
+#lkImp{display:none}
+@media print{
+ body.imp-links #app,body.imp-links #tlogin,body.imp-links #ov{display:none!important}
+ body.imp-links #lkImp{display:block}
+}
+.lkdoc{font-family:Arial,Helvetica,sans-serif;color:#000;font-size:10pt}
+.lkdoc .lkcabdoc{width:100%;border-collapse:collapse;margin-bottom:4mm;border-bottom:2px solid #24527A}
+.lkdoc .lkcabdoc td{padding:1mm 2mm;border:0;font-size:10pt;color:#22303A}
+.lkdoc .lkcabdoc td.t{font-size:14pt;font-weight:700;color:#24527A}
+.lkdoc .res{margin:0 0 1.5mm}
+.lkdoc .lkdt{width:100%;border-collapse:collapse;margin-top:2mm}
+.lkdoc .lkdt th{background:#24527A;color:#fff;font-weight:700;text-align:left;padding:1.3mm 2mm;border:1px solid #C3CAD0;font-size:9.5pt}
+.lkdoc .lkdt td{border:1px solid #C3CAD0;padding:1.2mm 2mm;vertical-align:middle;font-size:9.5pt}
+.lkdoc .lkdt .c{text-align:center;width:17mm}
+.lkdoc .lkdt .sp{border:0;background:none;width:2mm;padding:0}
+.lkdoc .lkdt td.an{background:#F4F7F9}
+.lkdoc .lkdt tr{break-inside:avoid}
+.lkdoc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lkdoc .lkdh{margin:5mm 0 0;font-size:11pt}
+.lkdoc .ass{margin-top:8mm;text-align:right}
+.lkrevl label input,.lkf .lkgl input,.lkchk input{width:auto!important;flex:none}
+.lkrevl label{justify-content:flex-start;text-align:left}
+.lkpal{display:flex!important;flex-direction:column;gap:4px;align-items:center;min-height:54px!important;white-space:normal!important}
+.lkpal.on{border-color:#005A8A!important;box-shadow:inset 0 0 0 2px #005A8A}
+.lkpalc{display:flex;gap:2px}.lkpalc i{width:16px;height:14px;border:1px solid #22303A;border-radius:2px}
+.lkcorl>div{display:flex;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px solid #EDF0F2;font-size:13.5px}
+.lkcorb{min-width:44px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #22303A;border-radius:6px;font-weight:700;font-size:12px}
+.lkcorl input[type=color]{width:46px;height:30px;padding:0;border:1px solid #C3CAD0;border-radius:6px;background:#fff;cursor:pointer}
+.lkhex{width:86px;padding:6px 7px;border:1px solid var(--borda);border-radius:6px;font-family:monospace}
+.lkres button{border:1px solid var(--borda);border-radius:6px;padding:4px 10px;font-size:12.5px;background:#F7F9FA;cursor:pointer;color:inherit}
+.lkres button:hover{border-color:#005A8A}
+.lkres button.on{background:#005A8A;color:#fff;border-color:#22303A}
+.lkres button.lktodas{background:#fff;color:#005A8A;font-weight:600}
+.lkabas{align-items:center}
+.lkst{font-size:12.5px;padding:4px 10px;border:1px solid #22303A;border-radius:6px;background:#FCE3CC;cursor:pointer;margin-bottom:4px}
+.lkst.ok{background:#DBEBF8}
+.lkcfg{display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:800px){.lkcfg{grid-template-columns:1fr}}
+.lkcfg nav{display:flex;flex-direction:column;gap:6px}
+.lkcfg nav button{text-align:left;padding:10px 12px;border:1px solid var(--borda);border-radius:8px;background:#fff;cursor:pointer;font-size:13.5px}
+.lkcfg nav button.on{border-color:#005A8A;box-shadow:inset 3px 0 0 #005A8A;background:#EEF5FB;font-weight:600;color:#005A8A}
+.lkcfg nav{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;position:static!important}
 </style>
 </head>
 <body>
@@ -285,10 +501,10 @@ h2{margin:10px 0 6px}
  </div>
 </div>
 <div id="app" class="oculto">
- <header><span class="tit">RL Demandas</span><span class="at" id="atual"></span>
-  <button class="btn" id="bAtu" title="Buscar o retrato mais recente">↻ Atualizar</button><button class="btn" id="bSair">Sair</button></header>
- <nav id="abas"></nav>
- <main id="conteudo"></main>
+ <aside id="lat"><div class="marca"><div class="q">RL</div><span>RL Demandas<small>web · só leitura</small></span></div>
+  <nav id="abas"></nav>
+  <div class="rodlat"><button id="bAtu" title="Buscar o retrato mais recente">↻ <span class="tx">Atualizar</span></button><button id="bRec" title="Recolher ou abrir o menu">◧ <span class="tx">Recolher menu</span></button><button id="bSair" title="Sair">⎋ <span class="tx">Sair</span></button><div class="at" id="atual"></div></div></aside>
+ <div id="dir"><div class="topo2"><h1 id="titPag"></h1></div><main id="conteudo"></main></div>
 </div>
 <div id="ov" class="oculto" onclick="if(event.target===this)fecharFicha()"><div class="ficha" id="ficha"></div></div>
 <script>
@@ -324,7 +540,7 @@ async function abrirPacote(texto, senha){
   const fluxo = new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"));
   return JSON.parse(await new Response(fluxo).text());
 }
-let D = null, SENHA = null, ABA = "painel";
+let D = null, SENHA = null, ABA = "dash";
 async function carregar(senha){
   const texto = await baixarPacote();
   try { D = await abrirPacote(texto, senha); }
@@ -419,16 +635,19 @@ const setorSigla = s => (SE[s]||{}).sigla || s || "—";
 function semana(d){ const x = new Date(d); const w = (x.getDay()+6)%7; x.setDate(x.getDate()-w); return x; }
 function noPeriodo(dt, ini, fim){ return dt >= ini && dt <= fim; }
 // ---------------------------------------------------------------- telas
-const ABAS = [["painel","Painel"],["ativ","Atividades"],["gantt","Cronograma"],["rel","Relatórios"],["horas","Horas"],["reun","Reuniões"],["prot","Protocolos"]];
+const ABAS = [["g","Painel"],["dash","📈","Dashboard"],["painel","⌂","Visão geral"],["ativ","☑","Atividades"],["gantt","▤","Cronograma"],["horas","⏱","Horas"],["reun","👥","Reuniões"],["prot","📨","Protocolos"],
+  ["g","Saída"],["rel","📄","Relatórios"],["proj","📤","Exportar para o Project"],["g","Ferramentas"],["links","🔗","RL Links"]];
+try { if(localStorage.getItem("rl_menu_rec") === "1") document.getElementById("app").classList.add("recolhido"); } catch(e) {}
 function telaApp(){
   document.getElementById("tlogin").classList.add("oculto");
   document.getElementById("app").classList.remove("oculto");
   const g = new Date(D.gerado_em); const min = Math.round((Date.now() - g.getTime())/60000);
   document.getElementById("atual").textContent = `Atualizado em ${g.toLocaleDateString("pt-BR")} ${g.toTimeString().slice(0,5)}` +
     (min >= 0 ? ` (há ${min < 60 ? min + " min" : Math.round(min/60) + " h"})` : "") + ` · enviado por ${D.gerado_por||"?"}`;
-  document.getElementById("abas").innerHTML = ABAS.map(([k,t]) => `<button data-k="${k}" class="${k===ABA?"on":""}">${t}</button>`).join("");
-  document.querySelectorAll("#abas button").forEach(b => b.onclick = () => { ABA = b.dataset.k; telaApp(); });
-  ({painel:tPainel, ativ:tAtiv, gantt:tGantt, rel:tRel, horas:tHoras, reun:tReun, prot:tProt})[ABA]();
+  document.getElementById("abas").innerHTML = ABAS.map(([k,ic,t,tg]) => k === "g" ? `<div class="grp">${ic}</div>` : `<button data-k="${k}" class="${k===ABA?"on":""} ${tg?"breve":""}" title="${t}${tg?" (" + tg + ")":""}"><span class="ic">${ic}</span><span class="tx">${t}</span>${tg?`<span class="tg">${tg}</span>`:""}</button>`).join("");
+  document.querySelectorAll("#abas button").forEach(b => b.onclick = () => { if(b.classList.contains("breve")) return; ABA = b.dataset.k; telaApp(); scrollTo(0,0); });
+  document.getElementById("titPag").textContent = (ABAS.find(x => x[0] === ABA) || [,,""])[2];
+  ({dash:tDash, painel:tPainel, ativ:tAtiv, gantt:tGantt, rel:tRel, horas:tHoras, reun:tReun, prot:tProt, proj:tProj, links:tLinks})[ABA]();
   if(!document.getElementById("bSet")){ C().insertAdjacentHTML("afterbegin", barraFiltro()); ligarFiltro(); }
   if(ABA==="painel") ligarPorPessoa();
 }
@@ -1148,7 +1367,7 @@ let VARS = {};
 const preencher = x => x.replace(/\{(\w+)\}/g, (m, k) => VARS[k] !== undefined ? VARS[k] : m);
 
 // ---------------------------------------------------------------- gráficos (SVG sem biblioteca)
-const AZ = "#1F4E89", AZ2 = "#4C9BD6", LA = "#F28E2B", LA2 = "#E07B1F", CI = "#AEB6BF", CI2 = "#D5D9DE", TXC = "#22303A";
+const AZ = "#24527A", AZ2 = "#6C8EAD", LA = "#F28E2B", LA2 = "#E07B1F", CI = "#AEB6BF", CI2 = "#B4BEC8", TXC = "#22303A";   // gráficos: paleta "Azul e cinza" (10/12/2026)
 const tx = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-family="Arial" font-size="${o.fs||10}" ${o.a?`text-anchor="${o.a}"`:""} ${o.b?'font-weight="700"':""} fill="${o.c||"#000000"}">${s}</text>`;
 function tetoBonito(v){ if(v <= 0) return 1; const e = Math.pow(10, Math.floor(Math.log10(v))); for(const m of [1,1.2,1.5,2,2.5,3,4,5,6,8,10]) if(m*e >= v) return m*e; return 10*e; }
 const fmtN = v => (Math.round(v*10)/10).toLocaleString("pt-BR");
@@ -1165,7 +1384,7 @@ const semDados = (msg) => svg(60, tx(260, 34, msg || "sem registro no RL Demanda
 let NFIG = 0;
 const figura = (svgTxt, legendaTxt) => `<div class="fig">${svgTxt}</div><div class="leg">Figura ${++NFIG} – ${legendaTxt}</div>`;
 function gColunas(cats, series, cores, o = {}){
-  const vals = series.flat().filter(v => v != null), max = o.max || tetoBonito(Math.max(1, ...vals) * 1.15);
+  const vals = series.flat().filter(v => v != null), max = o.max || (o.inteiro ? Math.max(4, Math.ceil(Math.max(1, ...vals) * 1.15 / 4) * 4) : tetoBonito(Math.max(1, ...vals) * 1.15));
   const h = o.h || 215, X0 = 40, Y0 = h - 40, W = 460, H = Y0 - 25, gw = W / cats.length, larg = o.larg || 0.6, bw = gw * larg / series.length;
   let s = grade(X0, Y0, W, H, max, 4);
   cats.forEach((c, i) => { series.forEach((sr, j) => { const v = sr[i]; if(v == null) return;
@@ -1176,7 +1395,7 @@ function gColunas(cats, series, cores, o = {}){
 }
 const F = {
   // entregas por semana
-  g1: (cats, v) => { if(!cats.length) return semDados(); const r = gColunas(cats, [v], [AZ], {h:200, larg:0.45}); return svg(r.h, r.s + legenda([[AZ,"Entregas de projeto"]], r.h-5)); },
+  g1: (cats, v) => { if(!cats.length) return semDados(); const r = gColunas(cats, [v], [AZ], {h:200, larg:0.45, inteiro:true}); return svg(r.h, r.s + legenda([[AZ,"Entregas de projeto"]], r.h-5)); },
   // no prazo × com atraso por semana (barra 100%)
   g2: (L) => { L = L.filter(x => x[1] + x[2] > 0 || x[3]); if(!L.length) return semDados("sem entregas de projeto no período");
     let s = "", y = 14; L.forEach(([n, a, b, sr]) => { const tot = a + b, w = 400;
@@ -1195,9 +1414,9 @@ const F = {
     s += ln(p, LA, 1, r) + ln(r, AZ, 0, p); rot.forEach((x,i) => s += tx(X0+i*dx, Y0+16, x, {fs:9, a:"middle"}));
     return svg(222, s + legenda([[LA,"Planejado (prazo)","l"],[AZ,"Realizado (concluído)","l"]], 217)); },
   // horas por 1.000 m²
-  g4: (L) => { if(!L.length) return semDados("sem horas lançadas em obras com área cadastrada"); const max = Math.max(...L.map(x => x[1])) * 1.15 || 1, X0 = 140, W = 300;
-    let y = 8, s = ""; L.forEach(([n, v]) => { const w = W*v/max; s += tx(X0-6, y+11, esc(n), {fs:10, a:"end"}) + `<rect x="${X0}" y="${y}" width="${Math.max(0.5,w)}" height="15" fill="${AZ}" stroke="${TXC}"/>` + tx(X0+w+5, y+12, fmtN(v) + " h", {fs:10, b:1}); y += 24; });
-    return svg(y + 22, s + tx(X0, y + 14, "Horas lançadas desde 09/11 ÷ área construída × 1.000 (obras com poucas horas ainda distorcem)", {fs:9, c:"#5A6570"})); },
+  g4: (L, rot) => { if(!L.length) return semDados("sem horas lançadas em obras com área cadastrada"); const max = Math.max(...L.map(x => x[1])) * 1.15 || 1, X0 = 200, W = 250;
+    let y = 8, s = ""; L.forEach(([n, v]) => { const w = W*v/max; s += tx(X0-6, y+11, esc(n.length > 30 ? n.slice(0,29) + "…" : n), {fs:10, a:"end"}) + `<rect x="${X0}" y="${y}" width="${Math.max(0.5,w)}" height="15" fill="${AZ}" stroke="${TXC}"/>` + tx(X0+w+5, y+12, fmtN(v) + " h", {fs:10, b:1}); y += 24; });
+    return svg(y + 22, s + tx(X0, y + 14, rot || "Horas lançadas no período ÷ área construída × 1.000", {fs:9, c:"#5A6570"})); },
   // estimado × realizado por disciplina
   g6: (L) => { if(!L.length) return semDados("sem entregas de projeto no período"); const X0 = 105, W = 320, max = Math.max(1, ...L.map(x => Math.max(x[1], x[2]))) * 1.12;
     let y = 6, s = ""; L.forEach(([n, e, r]) => { const acima = e && r > e;
@@ -1213,13 +1432,13 @@ const F = {
          + tx(Math.min(Math.max(x+ww/2, 60), 470), ww < 90 ? (i % 2 ? 68 : 56) : 56, `${n} · ${Math.round(v)} h`, {fs:9.5, a:"middle"}); x += ww; });
     return svg(76, s); },
   // matriz obra × disciplina
-  g10: (obras, discs, m) => { if(!obras.length) return semDados("sem entregas de projeto no período"); const cw = Math.min(48, 360 / Math.max(1, discs.length));
-    let s = ""; discs.forEach((d, j) => s += tx(150 + j*cw + (cw-6)/2, 16, esc(d), {fs:9.5, a:"middle", b:1}));
-    obras.forEach((o, i) => { s += tx(140, 44 + i*34, esc(o), {fs:10, a:"end"});
+  g10: (obras, discs, m) => { if(!obras.length) return semDados("sem entregas de projeto no período"); const cw = Math.min(48, 300 / Math.max(1, discs.length));
+    let s = ""; discs.forEach((d, j) => s += tx(205 + j*cw + (cw-6)/2, 16, esc(d), {fs:9.5, a:"middle", b:1}));
+    obras.forEach((o, i) => { s += tx(195, 44 + i*34, esc(o.length > 30 ? o.slice(0,29) + "…" : o), {fs:10, a:"end"});
       discs.forEach((d, j) => { const v = (m[o]||{})[d] || 0;
-        s += `<rect x="${150+j*cw}" y="${24+i*34}" width="${cw-6}" height="28" fill="${v>=2?AZ:v===1?AZ2:"#F4F6F8"}" stroke="${v?TXC:"#E1E5E8"}"/>` + (v ? tx(150 + j*cw + (cw-6)/2, 43 + i*34, v, {fs:11, a:"middle", b:1, c: v>=2 ? "#FFFFFF" : "#000000"}) : ""); }); });
+        s += `<rect x="${205+j*cw}" y="${24+i*34}" width="${cw-6}" height="28" fill="${v>=2?AZ:v===1?AZ2:"#F4F6F8"}" stroke="${v?TXC:"#E1E5E8"}"/>` + (v ? tx(205 + j*cw + (cw-6)/2, 43 + i*34, v, {fs:11, a:"middle", b:1, c: v>=2 ? "#FFFFFF" : "#000000"}) : ""); }); });
     const y = 34 + obras.length*34;
-    return svg(y + 16, s + `<rect x="150" y="${y}" width="12" height="10" fill="${AZ2}" stroke="${TXC}"/>` + tx(166, y+9, "1 entrega", {fs:9.5}) + `<rect x="230" y="${y}" width="12" height="10" fill="${AZ}" stroke="${TXC}"/>` + tx(246, y+9, "2 ou mais", {fs:9.5})); }
+    return svg(y + 16, s + `<rect x="205" y="${y}" width="12" height="10" fill="${AZ2}" stroke="${TXC}"/>` + tx(221, y+9, "1 entrega", {fs:9.5}) + `<rect x="285" y="${y}" width="12" height="10" fill="${AZ}" stroke="${TXC}"/>` + tx(301, y+9, "2 ou mais", {fs:9.5})); }
 };
 
 // ---------------------------------------------------------------- peças comuns
@@ -1269,6 +1488,10 @@ function textoMetas(ini, fim){
   return Object.entries(g).map(([o, as]) => { const p = Math.max(...as.map(a => dia(a.prazo)));
     return `• ${o}: concluir ${lista(as.map(a => a.titulo.charAt(0).toLowerCase() + a.titulo.slice(1)))} até ${dm(new Date(p))}.`; }).join("\n");
 }
+// horas dessas atividades lançadas ANTES do início do período (entram no "realizado", que é o total da atividade)
+function horasAntes(ents, ini){ const ids = new Set(ents.map(a => a.id)); return D.horas.filter(h => ids.has(h.atividade_id) && dia(h.data) < ini).reduce((t,h) => t + h.minutos, 0); }
+function notaRealizado(ents, ini, nomePer){ if(!ents.length) return ""; const tot = ents.reduce((t,a) => t + (TOT[a.id]||0), 0), ant = horasAntes(ents, ini);
+  return `<p class="nota-per" style="font-size:9pt;color:#5A6570;text-align:left">Nota: "realizado" e "horas" são o total lançado em cada atividade desde o início dela, para comparar com a estimativa inteira. Das ${hh(tot)} realizadas nessas atividades, ${hh(tot - ant)} foram lançadas ${nomePer} e ${hh(ant)} antes${ant ? "" : " (nenhuma)"}.</p>`; }
 function estPorDisc(ents){ const m = {}; ents.forEach(a => { const n = discNome(a); const x = m[n] = m[n] || [n, 0, 0]; x[1] += +a.horas_estimadas || 0; x[2] += (TOT[a.id]||0) / 60; });
   return Object.values(m).sort((a, b) => b[2] - a[2]); }
 function acimaTxt(L){ const ac = L.filter(x => x[1] && x[2] > x[1]).sort((a,b) => b[2]/b[1] - a[2]/a[1]);
@@ -1356,7 +1579,7 @@ function relSemanal2(){
         const r = TOT[a.id] || 0, e = +a.horas_estimadas || 0, pc = e ? Math.round(100*r/60/e) : null;
         return `<tr><td>${esc(a.titulo)}</td><td>${esc(discSigla(a) || "—")}</td><td>${esc(pnome(a.responsavel))}</td><td>${dm(dia(a.prazo))}</td><td>${situacaoAtiv(a, ref)}</td><td class="n ${pc > 100 ? "sobre" : ""}">${hh(r)} / ${e ? fmtN(e) + "h · " + pc + "%" : "—"}</td></tr>`; }).join("")).join("") + `</tbody></table>`
     : `<p class="vaz">Nenhuma entrega de projeto concluída na semana.</p>`;
-  h += figura(F.g6(est), "Horas estimadas × realizadas por disciplina nas entregas da semana.");
+  h += notaRealizado(M.ent, ini, "nesta semana") + figura(F.g6(est), "Horas estimadas × realizadas por disciplina nas entregas da semana.");
   h += `<h2>3.2 Atividades de apoio</h2>` + (M.apo.length ? `<table class="t"><thead><tr><th>Obra</th><th>Atividade</th><th>Resp.</th><th>Concluída</th></tr></thead><tbody>` + M.apo.sort((x,y) => concl(x) - concl(y)).map(a => `<tr><td>${esc(obraNome(a.obra_id))}</td><td>${esc(a.titulo)}</td><td>${esc(pnome(a.responsavel))}</td><td>${dm(concl(a))}</td></tr>`).join("") + `</tbody></table>` : `<p class="vaz">Nenhuma atividade de apoio concluída na semana.</p>`);
   // 4. equipe
   h += `<h1>4. Equipe</h1>` + figura(F.g8([[M.porClasse.P/60, AZ, "Projeto"], [M.porClasse.A/60, AZ2, "Apoio"], [M.porClasse.C/60, CI, "Coordenação"]]), "Distribuição das horas da semana entre projeto, apoio e coordenação.");
@@ -1420,7 +1643,7 @@ function relMensal2(){
   const hObra = {}; desdeReg.forEach(h => { const o = (A[h.atividade_id]||{}).obra_id; if(o) hObra[o] = (hObra[o]||0) + h.minutos; });
   const hMesObra = {}; H.forEach(h => { const o = (A[h.atividade_id]||{}).obra_id; if(o) hMesObra[o] = (hMesObra[o]||0) + h.minutos; });
   const obrasPan = [...new Set([...Object.keys(hMesObra), ...ent.map(a => a.obra_id)])].filter(Boolean).sort((a, b) => (hMesObra[b]||0) - (hMesObra[a]||0));
-  const idx = o => { const ar = +(OB[o]||{}).area_construida || 0; return ar ? (hObra[o]||0) / 60 / ar * 1000 : null; };
+  const idx = o => { const ar = +(OB[o]||{}).area_construida || 0; return ar ? (hMesObra[o]||0) / 60 / ar * 1000 : null; };   // só as horas do mês (as mesmas da coluna Horas)
   const principal = obrasPan[0];
   const segunda = obrasPan.slice(1).find(o => idx(o) != null && ent.some(a => a.obra_id === o));
   const obrasEnt = [...new Set(ent.map(a => a.obra_id))];
@@ -1434,7 +1657,7 @@ function relMensal2(){
   const atrObras = [...new Set(atrasadas.map(a => obraNome(a.obra_id)))];
   const resumo = `${MESES[m-1].charAt(0).toUpperCase() + MESES[m-1].slice(1)} teve como principais entregas os projetos de ${lista(destaque) || "—"}. ` + (ini < INICIO_REG ? `Desde o início do registro no RL Demandas (09/11) foram` : `No mês foram`) + ` ${plural(ent.length, "entrega")} de projeto, ${okOrig.length} no prazo original, e ${plural(apo.length, "atividade")} de apoio.`
     + `\n\n` + (atrasadas.length ? `Os atrasos, de ${Math.min(...atrasadas.map(atrasoDias))} a ${plural(Math.max(...atrasadas.map(atrasoDias)), "dia")}, concentraram-se em ${lista(atrObras)} e estão detalhados na seção 4. ` : "Não houve entregas com atraso no mês. ")
-    + (principal && idx(principal) != null ? `O índice de produção ficou em ${fmtN(idx(principal))} h por 1.000 m² em ${obraNome(principal)}` + (segunda ? ` e em ${fmtN(idx(segunda))} h por 1.000 m² em ${obraNome(segunda)}` : "") + ". " : "")
+    + (principal && idx(principal) != null ? `O índice de produção do mês ficou em ${fmtN(idx(principal))} h por 1.000 m² em ${obraNome(principal)}` + (segunda ? ` e em ${fmtN(idx(segunda))} h por 1.000 m² em ${obraNome(segunda)}` : "") + ". " : "")
     + `As horas adicionais de fim de semana somaram ${hh(adic)}.`;
   const titCoord = [...new Set(H.filter(h => classe(A[h.atividade_id]) === "C").map(h => (A[h.atividade_id]||{}).titulo).filter(Boolean))];
   const coordTxt = `No mês, a coordenação conduziu o planejamento e o acompanhamento das frentes de ${lista(obrasPan.map(obraNome)) || "—"}, a conferência das entregas e a preparação das frentes do mês seguinte, além das rotinas administrativas do setor` + (titCoord.length ? ` (${lista(titCoord.map(t => t.charAt(0).toLowerCase() + t.slice(1)))})` : "") + ".";
@@ -1447,7 +1670,7 @@ function relMensal2(){
     + card(ent.length, "Entregas de projeto", ini < INICIO_REG ? "desde 09/11" : "no mês")
     + card((ent.length ? Math.round(100*okOrig.length/ent.length) : 0) + "%", "No prazo original", `${okOrig.length} de ${plural(ent.length, "entrega")}`)
     + card(fmtN(atrMed) + " d", "Atraso médio", `das ${plural(atrasadas.length, "entrega atrasada", "entregas atrasadas")}`)
-    + card(principal && idx(principal) != null ? fmtN(idx(principal)) + " h" : "—", "Por 1.000 m²", principal ? esc(obraNome(principal)) + (segunda ? ` (${esc(obraNome(segunda))}: ${fmtN(idx(segunda))} h)` : "") : "—")
+    + card(principal && idx(principal) != null ? fmtN(idx(principal)) + " h" : "—", "Por 1.000 m² no mês", principal ? esc(obraNome(principal)) + (segunda ? ` (${esc(obraNome(segunda))}: ${fmtN(idx(segunda))} h)` : "") : "—")
     + card(obrasEnt.length, "Obras com entregas", esc(obrasEnt.map(obraNome).join(", ")) || "—")
     + card(apo.length, "Atividades de apoio", "memorial, plotagem, link…")
     + card(hInt(util), "Horas seg–sex", `até 40 h por pessoa por semana`)
@@ -1462,7 +1685,9 @@ function relMensal2(){
         const abertas = P.filter(a => a.obra_id === o && !(a.concluida_em && concl(a) <= ref)).length;
         const sit = abertas ? `<span class="tag and">Em andamento</span>` : e.length ? `<span class="tag ok">Entregue</span>` : `<span class="tag faz">Sem pendência</span>`;
         return `<tr><td>${esc(ob.nome || o)}</td><td>${esc(ob.uso || "—")}</td><td class="n">${ob.area_construida ? Math.round(ob.area_construida).toLocaleString("pt-BR") : "—"}</td><td class="n">${fmtN((hMesObra[o]||0)/60)}</td><td class="n">${idx(o) != null ? fmtN(idx(o)) : "—"}</td><td class="n">${e.length}</td><td class="n">${e.length ? ok : "—"}</td><td>${sit}</td></tr>`; }).join("") + `</tbody></table>`;
-  h += figura(F.g4(obrasPan.filter(o => idx(o) != null).map(o => [obraNome(o), idx(o)])), "Produção: horas por 1.000 m² de área construída, por obra.");
+  const antObra = obrasPan.filter(o => (hObra[o]||0) - (hMesObra[o]||0) > 0.5).map(o => `${obraNome(o)}: ${fmtN(((hObra[o]||0) - (hMesObra[o]||0))/60)} h antes de ${MESES[m-1]} (acumulado ${fmtN((hObra[o]||0)/60)} h${idx(o) != null ? `, ${fmtN((hObra[o]||0)/60/+OB[o].area_construida*1000)} h/1.000 m²` : ""})`);
+  h += `<p class="nota-per" style="font-size:9pt;color:#5A6570;text-align:left">Nota: "Horas" e "h / 1.000 m²" consideram só as horas lançadas em ${MESES[m-1]} (h / 1.000 m² = horas do mês ÷ área construída × 1.000). ${antObra.length ? "Horas lançadas antes do mês, que não entram nesta tabela: " + esc(antObra.join("; ")) + "." : "Nenhuma dessas obras tem horas lançadas antes do mês."}</p>`;
+  h += figura(F.g4(obrasPan.filter(o => idx(o) != null).map(o => [obraNome(o), idx(o)]), `Horas lançadas em ${MESES[m-1]} ÷ área construída × 1.000`), `Produção no mês: horas lançadas em ${MESES[m-1]} por 1.000 m² de área construída, por obra.`);
   const mo = {}, ds = []; ent.forEach(a => { const o = obraNome(a.obra_id), d = discSigla(a) || "—"; (mo[o] = mo[o] || {})[d] = (mo[o][d]||0) + 1; if(!ds.includes(d)) ds.push(d); });
   h += figura(F.g10(Object.keys(mo).sort((a,b) => Object.values(mo[b]).reduce((x,y)=>x+y,0) - Object.values(mo[a]).reduce((x,y)=>x+y,0)), ds, mo), "Entregas de projeto por obra e disciplina no mês.");
   // 4. atrasos (sem responsável)
@@ -1473,12 +1698,12 @@ function relMensal2(){
     + listaAtr.map(a => { const n = a.concluida_em ? atrasoDias(a) : Math.round((ref - dia(a.prazo)) / 864e5);
         return `<tr><td>${esc(obraNome(a.obra_id))}</td><td>${esc(a.titulo)} (${esc(discSigla(a) || "—")})</td><td>${dm(dia(a.prazo))}</td><td>${a.concluida_em ? dm(concl(a)) : "em aberto"}</td><td class="n sobre">+${plural(n, "dia")}</td>${celEd("mot_" + a.id, motivo(a), "motivo")}</tr>`; }).join("") + `</tbody></table>`
     : `<p class="vaz">Nenhuma entrega de projeto com atraso no mês.</p>`);
-  h += figura(F.g6(est), "Horas estimadas × realizadas por disciplina no mês.");
+  h += figura(F.g6(est), "Horas estimadas × realizadas por disciplina no mês.") + notaRealizado(ent, ini, "em " + MESES[m-1]);
   h += `<h1>5. Coordenação do setor</h1>` + blocoEd("coord", pars(coordTxt));
   h += `<h1>6. Dificuldades e balanço do período</h1>` + paragrafosBloco();
   h += `<h1>7. Pontos de atenção e metas para ${MESES[m % 12]}</h1>` + tabelaPontos(ref, false);
   h += blocoEd("metas", pars(textoMetas(prox0, prox1)));
-  h += fonteAss(DEFINICOES + " Horas por 1.000 m² = horas lançadas na obra ÷ área construída × 1.000.");
+  h += fonteAss(DEFINICOES + " Horas por 1.000 m² = horas lançadas na obra no mês ÷ área construída × 1.000.");
   h += `</section><section class="r2anexo">` + anexoR2(semMes, false, C + " · Anexo") + `</section>`;
   return {html: h, cab: C, rod: `Relatório mensal · ${MESES[m-1]}/${ano}`, tipo: "mes"};
 }
@@ -1643,6 +1868,21 @@ async function svgParaPng(svgEl, escala = 3){
   const cx = cv.getContext("2d"); cx.fillStyle = "#FFFFFF"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
   return {b64: cv.toDataURL("image/png").split(",")[1], w, h};
 }
+async function capaPng(c){
+  const t = sel => ((c.querySelector(sel)||{}).textContent || "").trim(), pes = [...c.querySelectorAll(".pes")].map(p => p.textContent.trim());
+  const pxmm = 150 / 25.4, W = Math.round(210 * pxmm), H = Math.round(297 * pxmm), cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const cx = cv.getContext("2d"); cx.fillStyle = "#FFFFFF"; cx.fillRect(0, 0, W, H);
+  try { const img = new Image(); img.src = TIMBRADO.capa.startsWith("data:") ? TIMBRADO.capa : new URL(TIMBRADO.capa, location.href).href; await img.decode(); cx.drawImage(img, 0, 0, W, H); } catch(e) {}
+  const pt = v => v * 25.4 / 72 * pxmm;   // pontos → pixels
+  const escreve = (txt, xmm, ymm, larg, tam, negrito, alinhar) => { cx.font = `${negrito ? "bold " : ""}${pt(tam)}px Arial`; cx.fillStyle = "#000000"; cx.textAlign = alinhar; cx.textBaseline = "top";
+    const pal = String(txt).split(" "), linhas = []; let l = ""; pal.forEach(p => { const tst = l ? l + " " + p : p; if(cx.measureText(tst).width > larg * pxmm && l){ linhas.push(l); l = p; } else l = tst; }); if(l) linhas.push(l);
+    linhas.forEach((li, i) => cx.fillText(li, xmm * pxmm, ymm * pxmm + i * pt(tam) * 1.18)); return ymm + linhas.length * tam * 1.18 * 25.4 / 72; };
+  let y = escreve(t(".t1"), 105, 52, 170, 26, true, "center");
+  y = escreve(t(".t2"), 105, y + 3, 170, 20, true, "center"); escreve(t(".t3"), 105, y + 2, 170, 13, true, "center");
+  y = escreve(t(".setor"), 186, 196, 136, 20, true, "right"); pes.forEach(p => { y = escreve(p, 186, y + 1, 136, 11, false, "right"); });
+  escreve(t(".mes"), 105, 246, 170, 16, true, "center");
+  return cv.toDataURL("image/png").split(",")[1];
+}
 async function baixarWordR2(){
   const orig = document.getElementById("rel"), partes = [];
   const svgs = [...orig.querySelectorAll(".fig svg")], pngs = [];
@@ -1679,6 +1919,8 @@ async function baixarWordR2(){
     td.innerHTML = "&nbsp;"; });
   el.querySelectorAll(".gleg2 i").forEach(i => { const st = i.getAttribute("style") || ""; i.outerHTML = `<span style="background:${st.includes("repeating") ? "#F6D2B0" : (st.match(/#[0-9A-F]{6}/i)||["#FFFFFF"])[0]};border:1px solid #22303A">&nbsp;&nbsp;&nbsp;&nbsp;</span> `; });
   el.querySelectorAll(".tgantt tr").forEach(tr => tr.style.height = "20pt");
+  const capaB64 = orig.querySelector(".r2capa") ? await capaPng(orig.querySelector(".r2capa")) : null;
+  if(capaB64) partes.push({nome: "capa.png", tipo: "image/png", b64: capaB64});
   const capa = el.querySelector(".r2capa"), corpo = el.querySelector(".r2corpo"), anexo = el.querySelector(".r2anexo");
   const quebraSecao = `<span style="font-size:1pt"><br clear=all style="page-break-before:always;mso-break-type:section-break"></span>`;
   const anexoHtml = anexo ? [...anexo.querySelectorAll(".apag")].map(p => p.innerHTML).join(`<br clear=all style="page-break-before:always">`) : "";
@@ -1691,23 +1933,932 @@ async function baixarWordR2(){
    .r2capa{text-align:center} .r2capa .t1{font-size:20pt;font-weight:bold;margin-top:60pt} .r2capa .t2{font-size:16pt;font-weight:bold} .r2capa .t3{font-size:12pt} .r2capa .setor{font-size:13pt;font-weight:bold;margin-top:70pt} .r2capa .pes{font-size:11pt} .r2capa .mes{font-weight:bold;margin-top:120pt}
    .atit{font-size:12pt;font-weight:bold} .gleg2{font-size:8pt} table.tgantt{border-collapse:collapse;table-layout:fixed;width:100%;border:1px solid #C3CAD0} table.tgantt th{background:#ECEEF1;font-size:8pt;text-align:left}
    table.tgantt td{font-size:8pt;border-bottom:0.5pt solid #EEF1F3;vertical-align:middle} tr.gb td{background:#F7F9FA;color:#005A8A;font-weight:bold}
+   @page WordSection0{size:595.3pt 841.9pt;margin:0cm;mso-header-margin:0cm;mso-footer-margin:0cm} div.WordSection0{page:WordSection0}
    @page WordSection1{size:595.3pt 841.9pt;margin:2cm 2cm 2cm 2cm;mso-header-margin:1cm;mso-footer-margin:1cm} div.WordSection1{page:WordSection1}
    @page WordSection2{size:841.9pt 595.3pt;mso-page-orientation:landscape;margin:1cm} div.WordSection2{page:WordSection2}`;
   const html = `<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
 <head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>${esc(R2.cab)}</title>
 <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>${css}</style></head>
-<body><div class="WordSection1">${capa ? capa.outerHTML : ""}<br clear=all style="page-break-before:always">${corpo ? corpo.innerHTML : ""}</div>${anexoHtml ? quebraSecao + `<div class="WordSection2">${anexoHtml}</div>` : ""}</body></html>`;
+<body>${capaB64 ? `<div class="WordSection0"><p style="margin:0;line-height:0"><img src="capa.png" width="793" height="1118"></p></div>` + quebraSecao : ""}<div class="WordSection1">${!capaB64 && capa ? capa.outerHTML + '<br clear=all style="page-break-before:always">' : ""}${corpo ? corpo.innerHTML : ""}</div>${anexoHtml ? quebraSecao + `<div class="WordSection2">${anexoHtml}</div>` : ""}</body></html>`;
   // MHTML
   const B = "----=_RL_PAINEL_" + Date.now(), base = "file:///C:/RL_Painel/";
   const b64Quebrado = s => s.replace(/.{1,76}/g, "$&\r\n");
   const utf8b64 = s => btoa(unescape(encodeURIComponent(s)));
   let mht = `MIME-Version: 1.0\r\nContent-Type: multipart/related; boundary="${B}"; type="text/html"\r\n\r\n`
-    + `--${B}\r\nContent-Location: ${base}relatorio.htm\r\nContent-Transfer-Encoding: base64\r\nContent-Type: text/html; charset="utf-8"\r\n\r\n${b64Quebrado(utf8b64(html.replace(/src="(grafico\d+\.png|logo\.jpg)"/g, `src="${base}$1"`)))}\r\n`;
+    + `--${B}\r\nContent-Location: ${base}relatorio.htm\r\nContent-Transfer-Encoding: base64\r\nContent-Type: text/html; charset="utf-8"\r\n\r\n${b64Quebrado(utf8b64(html.replace(/src="(grafico\d+\.png|logo\.jpg|capa\.png)"/g, `src="${base}$1"`)))}\r\n`;
   partes.forEach(p => { mht += `--${B}\r\nContent-Location: ${base}${p.nome}\r\nContent-Transfer-Encoding: base64\r\nContent-Type: ${p.tipo}\r\n\r\n${b64Quebrado(p.b64)}\r\n`; });
   mht += `--${B}--\r\n`;
   const nomeArq = (R2.tipo === "sem" ? `Relatorio semanal S${semISO(dia(FR.semana))} ${FR.semana}` : `Relatorio mensal ${FR.mes}`) + ".doc";
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([mht], {type: "application/msword"})); a.download = nomeArq;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+
+function capaWord_nao_usada(c){ const t = s => ((c.querySelector(s)||{}).textContent || "").trim(), pes = [...c.querySelectorAll(".pes")].map(p => p.textContent.trim());
+  return `<p align="center" style="text-align:center;margin:0"><img src="logo.jpg" width="240" height="151"></p>
+   <p align="center" style="text-align:center;margin:60pt 0 8pt;font-size:24pt;font-weight:bold">${esc(t(".t1"))}</p>
+   <p align="center" style="text-align:center;margin:0 0 6pt;font-size:18pt;font-weight:bold">${esc(t(".t2"))}</p>
+   <p align="center" style="text-align:center;margin:0;font-size:12pt;font-weight:bold">${esc(t(".t3"))}</p>
+   <p align="right" style="text-align:right;margin:170pt 0 4pt;font-size:16pt;font-weight:bold">${esc(t(".setor"))}</p>
+   ${pes.map(p => `<p align="right" style="text-align:right;margin:0;font-size:11pt">${esc(p)}</p>`).join("")}
+   <p align="center" style="text-align:center;margin:120pt 0 0;font-size:14pt;font-weight:bold">${esc(t(".mes"))}</p>`; }
+// ================================================================ DASHBOARD DE INDICADORES (RL Demandas web, 10/12/2026)
+// Tudo calculado no navegador a partir do retrato. Layout e cores ficam guardados neste aparelho (rl_dash_layout / rl_dash_cores).
+const DPER = {semana:"Semana", mes:"Mês", semestre:"Semestre", ano:"Ano", livre:"Período livre"};
+let DB = {per:"mes", ref:null, de:"", ate:"", rec:"geral", recV:"", comp:"ant", gav:false, aba:"ind"};
+const DREC = {geral:"Todos os setores escolhidos", setor:"Setor", obra:"Obra / projeto", pessoa:"Pessoa", disc:"Disciplina", cliente:"Cliente", etapa:"Etapa", natureza:"Pública × privada (aguardando dado)"};
+const MESC = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+function perDash(ref, per){
+  const r = new Date(ref); let ini, fim;
+  if(per === "semana"){ ini = semana(r); fim = somaD(ini, 6); }
+  else if(per === "mes"){ ini = new Date(r.getFullYear(), r.getMonth(), 1); fim = new Date(r.getFullYear(), r.getMonth()+1, 0); }
+  else if(per === "semestre"){ const m0 = r.getMonth() < 6 ? 0 : 6; ini = new Date(r.getFullYear(), m0, 1); fim = new Date(r.getFullYear(), m0+6, 0); }
+  else if(per === "ano"){ ini = new Date(r.getFullYear(), 0, 1); fim = new Date(r.getFullYear(), 11, 31); }
+  else { ini = dia(DB.de) || new Date(HOJE.getFullYear(), HOJE.getMonth()-1, 1); fim = dia(DB.ate) || HOJE; if(fim < ini) fim = ini; }
+  return {ini, fim, lim: fim < HOJE ? fim : HOJE};
+}
+function rotuloPer(P, per){
+  if(per === "semana") return `Semana ${semISO(P.ini)} · ${dm(P.ini)} a ${dmy(P.fim)}`;
+  if(per === "mes") return (MESES[P.ini.getMonth()].charAt(0).toUpperCase() + MESES[P.ini.getMonth()].slice(1)) + "/" + P.ini.getFullYear();
+  if(per === "semestre") return (P.ini.getMonth() ? "2º" : "1º") + " semestre/" + P.ini.getFullYear();
+  if(per === "ano") return String(P.ini.getFullYear());
+  return dmy(P.ini) + " a " + dmy(P.fim);
+}
+function perComp(P, per){
+  if(DB.comp === "ano"){ const s = d => new Date(d.getFullYear()-1, d.getMonth(), d.getDate()); const ini = s(P.ini), fim = s(P.fim); return {ini, fim, lim: fim < HOJE ? fim : HOJE}; }
+  if(per === "livre"){ const n = Math.round((P.fim - P.ini)/864e5) + 1; const fim = somaD(P.ini, -1), ini = somaD(fim, -(n-1)); return {ini, fim, lim: fim}; }
+  const d = new Date(P.ini); if(per === "semana") d.setDate(d.getDate()-7); else if(per === "mes") d.setMonth(d.getMonth()-1); else if(per === "semestre") d.setMonth(d.getMonth()-6); else d.setFullYear(d.getFullYear()-1);
+  return perDash(d, per);
+}
+function rotuloComp(Pc, per){ return DB.comp === "ano" ? "mesmo período do ano passado" : per === "livre" ? "período anterior de mesmo tamanho" : rotuloPer(Pc, per); }
+function subPer(P, per){
+  const L = [];
+  if(per === "semana"){ for(let k=0;k<7;k++){ const d = somaD(P.ini,k); L.push({ini:d, fim:d, rot:DS3[d.getDay()] + " " + String(d.getDate()).padStart(2,"0")}); } }
+  else if(per === "mes" || (per === "livre" && (P.fim-P.ini)/864e5 <= 84)){ for(let s = semana(P.ini); s <= P.fim; s = somaD(s,7)) L.push({ini: s < P.ini ? P.ini : s, fim: somaD(s,6) > P.fim ? P.fim : somaD(s,6), rot:"S" + semISO(s)}); }
+  else { for(let d = new Date(P.ini.getFullYear(), P.ini.getMonth(), 1); d <= P.fim; d = new Date(d.getFullYear(), d.getMonth()+1, 1)) L.push({ini: d < P.ini ? P.ini : d, fim: new Date(Math.min(new Date(d.getFullYear(), d.getMonth()+1, 0), P.fim)), rot:MESC[d.getMonth()]}); }
+  return L.map(s => ({...s, lim: s.fim < HOJE ? s.fim : HOJE, futuro: s.ini > HOJE}));
+}
+// ---- recorte ("Ver por")
+function opcoesRec(k){
+  const at = visiveis();
+  if(k === "setor") return setoresAtivos().filter(s => SEL.has(s.id)).map(s => [s.id, (s.sigla||s.id) + " · " + (s.nome||"")]);
+  if(k === "obra") return [...new Set(at.map(a => a.obra_id).filter(Boolean))].map(o => [o, obraNome(o)]).sort((a,b) => a[1].localeCompare(b[1]));
+  if(k === "pessoa") return [...new Set(at.map(a => a.responsavel).filter(Boolean))].map(l => [l, nome(l)]).sort((a,b) => a[1].localeCompare(b[1]));
+  if(k === "disc") return [...new Set(at.map(a => discSigla(a)).filter(Boolean))].sort().map(s => [s, s + " · " + (Object.values(DI).find(d => d.sigla === s)||{}).nome_curto]);
+  if(k === "cliente") return [...new Set(at.map(a => (OB[a.obra_id]||{}).cliente_id).filter(Boolean))].map(c => [c, (CL[c]||{}).nome || c]);
+  if(k === "etapa") return [...new Set(at.map(a => a.etapa).filter(Boolean))].map(e => [e, e]);
+  return [];
+}
+function fA(a){
+  if(!a || !ativNoFiltro(a)) return false;
+  const v = DB.recV;
+  switch(DB.rec){
+    case "setor": return a.setor === v;
+    case "obra": return a.obra_id === v;
+    case "pessoa": return a.responsavel === v;
+    case "disc": return discSigla(a) === v;
+    case "cliente": return (OB[a.obra_id]||{}).cliente_id === v;
+    case "etapa": return a.etapa === v;
+    default: return true;
+  }
+}
+const fH = h => DB.rec === "pessoa" ? (ativNoFiltro(A[h.atividade_id]) && h.login === DB.recV) : fA(A[h.atividade_id]);
+const ATV = () => D.atividades.filter(fA);
+const HRS = (P) => D.horas.filter(h => naData(h.data, P.ini, P.lim) && fH(h));
+const media = L => L.length ? L.reduce((a,b) => a+b, 0) / L.length : null;
+const uteis = (ini, fim) => { let n = 0; for(let d = new Date(ini); d <= fim; d = somaD(d,1)) if(!ehAdic(d)) n++; return n; };
+const aprovEm = a => { const v = (VE[a.id]||[]).filter(x => /aprov/i.test(x.resultado||"")).sort((x,y) => String(x.quando).localeCompare(String(y.quando)))[0]; return v ? dia(v.quando) : null; };
+const reprovEm = a => { const v = (VE[a.id]||[]).filter(x => /reprov|devol/i.test(x.resultado||"")).map(x => dia(x.quando)).concat((EV[a.id]||[]).filter(e => e.tipo === "reabertura").map(e => dia(e.quando))).filter(Boolean).sort((x,y) => x-y)[0]; return v || null; };
+const somaCat = (L, kf, vf) => { const m = {}; L.forEach(x => { const k = kf(x); if(k == null) return; m[k] = (m[k]||0) + vf(x); }); return m; };
+const discNomeA = a => { const d = DI[a.disciplina_id]; return d ? (d.nome_curto || d.sigla) : "Sem disciplina"; };
+
+// ---- catálogo (25). t: kpi | barras | duas | linha · bom: alto | baixo | neu · ag: dado que ainda não vem no retrato
+const DIND = [
+ {id:"prazo", g:"Prazo", n:"Entregas no prazo", t:"kpi", u:"%", bom:"alto", d:"Entregas de projeto concluídas no período até o prazo ORIGINAL, em % das concluídas. Abaixo, o mesmo contra o prazo atual (replanejado).",
+  f:P => { const L = ATV().filter(a => classe(a) === "P" && naData(a.concluida_em, P.ini, P.lim)); if(!L.length) return null;
+    return {v: 100*L.filter(a => concl(a) <= dia(a.prazo_original || a.prazo)).length/L.length, ex:`Contra o prazo replanejado: <b>${Math.round(100*L.filter(a => concl(a) <= dia(a.prazo)).length/L.length)}%</b> · ${plural(L.length,"entrega")}`}; }},
+ {id:"atrResp", g:"Prazo", n:"Atraso por responsabilidade", t:"duas", s:["Interno","Externo"], u:" dias", d:"Dias de atraso por obra. Externo = reprogramações com origem externa (cliente, terceiros, mudança de escopo). Interno = reprogramações de origem interna + dias entregues depois do prazo atual.",
+  f:P => { const m = {}; const add = (o, k, v) => { (m[o] = m[o] || [0,0])[k] += v; };
+    D.eventos.filter(e => e.tipo === "reprogramacao" && naData(e.quando, P.ini, P.lim) && fA(A[e.atividade_id])).forEach(e => add(obraNome(A[e.atividade_id].obra_id), /extern/i.test(e.origem||"") ? 1 : 0, Math.max(0, +e.dias || 0)));
+    ATV().filter(a => classe(a) !== "C" && naData(a.concluida_em, P.ini, P.lim) && atrasoDias(a) > 0).forEach(a => add(obraNome(a.obra_id), 0, atrasoDias(a)));
+    const cats = Object.keys(m).sort((a,b) => (m[b][0]+m[b][1]) - (m[a][0]+m[a][1])); return cats.length ? {cats, a: cats.map(c => m[c][0]), b: cats.map(c => m[c][1])} : null; }},
+ {id:"vencidas", g:"Prazo", n:"Atividades vencidas em aberto", t:"kpi", u:"", bom:"baixo", d:"Atividades de projeto e apoio com prazo vencido e ainda abertas no fim do período.",
+  f:P => ({v: ATV().filter(a => classe(a) !== "C" && a.prazo && dia(a.prazo) < P.lim && !(a.concluida_em && concl(a) <= P.lim) && (!a.criada_em || dia(a.criada_em) <= P.lim)).length}) },
+ {id:"pedPrazo", g:"Prazo", n:"Pedidos de prazo", t:"duas", s:["Aprovados","Recusados"], u:"", d:"Pedidos de mudança de prazo feitos no período, por motivo, e quantos foram aprovados ou recusados (pendentes não entram).",
+  f:P => { const L = D.pedidos.filter(p => naData(p.criado_em, P.ini, P.lim) && fA(A[p.atividade_id])); if(!L.length) return null; const m = {};
+    L.forEach(p => { const x = m[p.motivo || "Sem motivo"] = m[p.motivo || "Sem motivo"] || [0,0]; if(/aprov/i.test(p.status||"")) x[0]++; else if(/recus/i.test(p.status||"")) x[1]++; });
+    const cats = Object.keys(m); return {cats, a: cats.map(c => m[c][0]), b: cats.map(c => m[c][1])}; }},
+ {id:"mudExt", g:"Prazo", n:"Mudanças externas por origem", t:"barras", ag:"vem com a versão 1.1.5 do RL Demandas", d:"Mudanças externas registradas, por origem (arquitetura, cliente, estrutura, fiscalização)."},
+ {id:"estReal", g:"Horas", n:"Estimado × realizado", t:"duas", s:["Estimado","Realizado"], u:" h", d:"Horas estimadas × lançadas (total da atividade) por disciplina, nas atividades de projeto concluídas no período.",
+  f:P => { const L = ATV().filter(a => classe(a) === "P" && naData(a.concluida_em, P.ini, P.lim)); if(!L.length) return null;
+    const e = somaCat(L, discNomeA, a => +a.horas_estimadas || 0), r = somaCat(L, discNomeA, a => (TOT[a.id]||0)/60); const cats = Object.keys(e).sort((x,y) => r[y]-r[x]);
+    const tot = L.reduce((t,a) => t + (TOT[a.id]||0), 0), ant = horasAntes(L, P.ini);
+    return {cats, a: cats.map(c => e[c]), b: cats.map(c => r[c]), ex:`Realizado = total lançado em cada atividade desde o início dela: ${hh(tot)}, sendo ${hh(tot - ant)} no período e ${hh(ant)} antes dele.`}; }},
+ {id:"ocup", g:"Horas", n:"Horas lançadas × meta", t:"kpi", u:"%", bom:"alto", d:"Horas lançadas de segunda a sexta (sem feriados) pelas pessoas fixas dos setores escolhidos, em % de 8 h por dia útil por pessoa. Ainda não desconta ausências (o retrato não traz).",
+  f:P => { const pes = D.usuarios.filter(u => u.ativo !== false && SEL.has(u.setor) && tipoPessoa(u.login) === "fixo" && (DB.rec !== "pessoa" || u.login === DB.recV)).map(u => u.login);
+    const n = uteis(P.ini, P.lim); if(!pes.length || !n || P.ini > HOJE) return null;
+    const m = D.horas.filter(h => pes.includes(h.login) && naData(h.data, P.ini, P.lim) && !ehAdic(dia(h.data)) && ativNoFiltro(A[h.atividade_id])).reduce((t,h) => t + h.minutos, 0);
+    return {v: 100 * m / (n * 8 * 60 * pes.length), ex:`${hh(m)} de ${n*8*pes.length} h (${plural(pes.length,"pessoa")} × ${n} dias úteis)`}; }},
+ {id:"hext", g:"Horas", n:"Hora extra por pessoa", t:"barras", u:" h", dec:1, d:"Horas em sábado, domingo e feriado, mais o que passou de 8 h num dia útil, por pessoa.",
+  f:P => { const dia_ = {}; HRS(P).forEach(h => { const k = h.login + "|" + h.data; dia_[k] = (dia_[k]||0) + h.minutos; });
+    const m = {}; Object.entries(dia_).forEach(([k, v]) => { const [l, d] = k.split("|"); const x = ehAdic(dia(d)) ? v : Math.max(0, v - 480); if(x) m[pnome(l)] = (m[pnome(l)]||0) + x/60; });
+    const cats = Object.keys(m).sort((a,b) => m[b]-m[a]); return cats.length ? {cats, v: cats.map(c => m[c])} : null; }},
+ {id:"hm2", g:"Horas", n:"h/1.000 m² por disciplina", t:"barras", u:" h", dec:1, d:"Horas lançadas (todas, desde 09/11) ÷ área construída × 1.000, só nas obras concluídas (obra encerrada no cadastro). Não depende do período escolhido. Serve de base para estimar obras parecidas.",
+  f:P => { const obs = D.obras.filter(o => o.ativa === false && +o.area_construida > 0).map(o => o.id); if(!obs.length) return null;
+    const h = {}, ar = {}; ATV().filter(a => obs.includes(a.obra_id) && classe(a) !== "C").forEach(a => { const k = discNomeA(a); h[k] = (h[k]||0) + (TOT[a.id]||0)/60; (ar[k] = ar[k] || new Set()).add(a.obra_id); });
+    const cats = Object.keys(h).filter(k => h[k] > 0); if(!cats.length) return null;
+    const area = k => [...ar[k]].reduce((t,o) => t + +OB[o].area_construida, 0);
+    const ord = cats.map(c => [c, h[c] / area(c) * 1000, `${fmtN(h[c])} h ÷ ${area(c).toLocaleString("pt-BR")} m²`]).sort((a,b) => b[1]-a[1]);
+    return {cats: ord.map(x => x[0]), v: ord.map(x => x[1]), nota: ord.map(x => x[2]), ex:`Não depende do período escolhido: usa todas as horas lançadas (desde 09/11) nas obras concluídas: ${obs.map(o => obraNome(o)).join(", ")}.`}; }},
+ {id:"precEst", g:"Horas", n:"Precisão da estimativa por pessoa", t:"barras", u:"%", d:"Quanto o realizado ficou perto do estimado nas atividades concluídas no período (100% = exato; 80% = errou 20% para mais ou para menos).",
+  f:P => { const L = ATV().filter(a => classe(a) !== "C" && naData(a.concluida_em, P.ini, P.lim) && +a.horas_estimadas > 0); if(!L.length) return null; const m = {};
+    L.forEach(a => (m[pnome(a.responsavel)] = m[pnome(a.responsavel)] || []).push(Math.max(0, 100 - Math.abs((TOT[a.id]||0)/60 - a.horas_estimadas) / a.horas_estimadas * 100)));
+    const cats = Object.keys(m).sort((a,b) => media(m[b]) - media(m[a])); return {cats, v: cats.map(c => media(m[c])), ex:`Compara a estimativa com o total lançado em cada atividade, inclusive horas de antes do período (${hh(horasAntes(L, P.ini))} de ${hh(L.reduce((t,a) => t + (TOT[a.id]||0), 0))}).`}; }},
+ {id:"hCliente", g:"Horas", n:"Horas por cliente", t:"barras", u:" h", d:"Horas lançadas no período, por cliente da obra.",
+  f:P => { const m = somaCat(HRS(P), h => { const a = A[h.atividade_id]; return a && a.obra_id ? ((CL[(OB[a.obra_id]||{}).cliente_id]||{}).nome || "Sem cliente") : "Sem obra (coordenação)"; }, h => h.minutos/60);
+    const cats = Object.keys(m).sort((a,b) => m[b]-m[a]); return cats.length ? {cats, v: cats.map(c => m[c])} : null; }},
+ {id:"hEtapa", g:"Horas", n:"Horas por etapa", t:"barras", u:" h", d:"Horas lançadas no período, por etapa do projeto.",
+  f:P => { const m = somaCat(HRS(P), h => (A[h.atividade_id]||{}).etapa || "Sem etapa", h => h.minutos/60); const cats = Object.keys(m).sort((a,b) => m[b]-m[a]); return cats.length ? {cats, v: cats.map(c => m[c])} : null; }},
+ {id:"retrab", g:"Qualidade", n:"Retrabalho", t:"kpi", u:"%", bom:"baixo", d:"Horas lançadas depois de uma reprovação na verificação ou de uma reabertura, em % das horas do período.",
+  f:P => { const H = HRS(P), tot = H.reduce((t,h) => t + h.minutos, 0); if(!tot) return null;
+    const r = H.filter(h => { const a = A[h.atividade_id], d0 = a && reprovEm(a); return d0 && dia(h.data) >= d0; }).reduce((t,h) => t + h.minutos, 0);
+    return {v: 100*r/tot, ex:`${hh(r)} de ${hh(tot)}`}; }},
+ {id:"ressalva", g:"Qualidade", n:"Aprovações com ressalva × direto", t:"duas", ag:"vem com a versão 1.1.5 do RL Demandas", d:"Aprovadas direto × aprovadas com ressalva, por disciplina."},
+ {id:"verif", g:"Qualidade", n:"Tempo em verificação", t:"kpi", u:" dias", dec:1, bom:"baixo", d:"Dias, em média, entre a conclusão e a aprovação do coordenador, nas aprovações do período.",
+  f:P => { const L = ATV().filter(a => a.concluida_em && aprovEm(a) && naData(iso(aprovEm(a)), P.ini, P.lim)).map(a => Math.max(0, (aprovEm(a) - concl(a))/864e5)); return L.length ? {v: media(L), ex:plural(L.length, "aprovação", "aprovações")} : null; }},
+ {id:"orgao", g:"Órgãos e obras", n:"Aprovação nos órgãos", t:"barras", u:" dias", d:"Dias médios entre a entrada do protocolo e o retorno do órgão, nos retornos do período. Ao lado: rodadas e % aprovado na 1ª vez.",
+  f:P => { const R = D.rodadas.filter(r => fA(A[r.atividade_id])); const L = R.filter(r => r.retorno && naData(r.retorno, P.ini, P.lim)); if(!L.length) return null; const m = {};
+    L.forEach(r => (m[r.orgao] = m[r.orgao] || []).push((dia(r.retorno) - dia(r.entrada))/864e5));
+    const cats = Object.keys(m).sort((a,b) => media(m[b]) - media(m[a]));
+    const prim = o => { const g = {}; R.filter(r => r.orgao === o).sort((x,y) => String(x.entrada).localeCompare(String(y.entrada))).forEach(r => { if(!g[r.atividade_id]) g[r.atividade_id] = r; }); const v = Object.values(g).filter(r => r.retorno); return v.length ? Math.round(100 * v.filter(r => /aprov/i.test(r.resultado||"") && !/exig/i.test(r.resultado||"")).length / v.length) : 0; };
+    return {cats, v: cats.map(c => media(m[c])), nota: cats.map(c => `${R.filter(r => r.orgao === c).length} rodada(s) · ${prim(c)}% na 1ª`)}; }},
+ {id:"saude", g:"Órgãos e obras", n:"Saúde das obras (0–100)", t:"barras", u:"", d:"100 menos: atraso médio (até 30), horas acima do estimado (até 25), retrabalho (até 15), protocolos pendentes ou com exigência (até 15) e reprogramações externas (até 15). Quanto maior, melhor.",
+  f:P => { const obs = [...new Set(ATV().filter(a => a.obra_id && classe(a) !== "C" && (naData(a.concluida_em, P.ini, P.lim) || (!a.concluida_em && dia(a.data_inicio||a.prazo) <= P.lim))).map(a => a.obra_id))]; if(!obs.length) return null;
+    const nota = o => { const L = ATV().filter(a => a.obra_id === o && classe(a) !== "C");
+      const atr = media(L.map(a => a.concluida_em ? Math.max(0, (concl(a) - dia(a.prazo_original||a.prazo))/864e5) : (dia(a.prazo) < P.lim ? (P.lim - dia(a.prazo))/864e5 : null)).filter(x => x != null)) || 0;
+      const C = L.filter(a => a.concluida_em && +a.horas_estimadas > 0), est = C.reduce((t,a) => t + +a.horas_estimadas, 0), rea = C.reduce((t,a) => t + (TOT[a.id]||0)/60, 0);
+      const acima = est ? Math.max(0, (rea/est - 1) * 100) : 0, ret = 100 * L.filter(a => reprovEm(a)).length / L.length;
+      const prot = D.rodadas.filter(r => A[r.atividade_id] && A[r.atividade_id].obra_id === o && (!r.retorno || /exig/i.test(r.resultado||""))).length;
+      const ext = D.eventos.filter(e => e.tipo === "reprogramacao" && /extern/i.test(e.origem||"") && A[e.atividade_id] && A[e.atividade_id].obra_id === o).length;
+      return Math.max(0, 100 - Math.min(30, atr*4) - Math.min(25, acima*0.5) - Math.min(15, ret) - Math.min(15, prot*5) - Math.min(15, ext*3)); };
+    const L = obs.map(o => [obraNome(o), nota(o)]).sort((a,b) => a[1]-b[1]); return {cats: L.map(x => x[0]), v: L.map(x => x[1]), ex:"Usa o histórico inteiro de cada obra (desde 09/11), não só o período."}; }},
+ {id:"marcos", g:"Órgãos e obras", n:"Marcos de entrega", t:"kpi", ag:"vem com a versão 1.1.5 do RL Demandas", d:"Marcos de entrega gerados no período (todas as disciplinas do escopo aprovadas)."},
+ {id:"plot", g:"Órgãos e obras", n:"Plotagem: min/prancha", t:"linha", ag:"vem com a versão 1.1.5 do RL Demandas (tipo Plotagem e nº de pranchas)", d:"Minutos por prancha plotada."},
+ {id:"natureza", g:"Órgãos e obras", n:"Pública × privada", t:"duas", ag:"depende do campo público/privado (item 31)", d:"Horas por etapa nas obras públicas × privadas."},
+ {id:"fluxo", g:"Equipe e fluxo", n:"Entradas × saídas", t:"duas", sub:1, s:["Entraram","Concluídas"], u:"", d:"Atividades de projeto e apoio criadas × concluídas em cada parte do período. Se entra mais do que sai, a fila cresce.",
+  f:(P, S) => { const at = ATV().filter(a => classe(a) !== "C"); const vis = S.filter(s => !s.futuro); if(!vis.length) return null;
+    return {cats: vis.map(s => s.rot), a: vis.map(s => at.filter(a => naData(a.criada_em, s.ini, s.lim)).length), b: vis.map(s => at.filter(a => naData(a.concluida_em, s.ini, s.lim)).length)}; }},
+ {id:"lead", g:"Equipe e fluxo", n:"Tempo do início à aprovação", t:"linha", u:" dias", dec:1, bom:"baixo", d:"Dias corridos, em média, entre o início e a aprovação (ou a conclusão, se ainda sem verificação) das atividades de projeto, em cada parte do período.",
+  f:(P, S) => { const at = ATV().filter(a => classe(a) === "P" && a.concluida_em);
+    const pts = S.filter(s => !s.futuro).map(s => { const L = at.filter(a => { const f = aprovEm(a) || concl(a); return f >= s.ini && f <= s.lim; }).map(a => ((aprovEm(a) || concl(a)) - dia(a.data_inicio || a.prazo))/864e5); return [s.rot, media(L)]; });
+    return pts.some(p => p[1] != null) ? {cats: pts.map(p => p[0]), v: pts.map(p => p[1])} : null; }},
+ {id:"carga4", g:"Equipe e fluxo", n:"Carga prevista – próximas 4 semanas", t:"barras", u:"%", d:"Horas que faltam (estimado − lançado) das atividades abertas, distribuídas nos dias úteis até o prazo, em % da capacidade de 40 h/semana nas próximas 4 semanas (a partir de hoje, não depende do período). Acima de 100% = sobrecarga.",
+  f:() => { const fim4 = somaD(HOJE, 27), cap = uteis(HOJE, fim4) * 8, m = {};
+    ATV().filter(a => classe(a) !== "C" && !a.concluida_em).forEach(a => { const resto = Math.max(0, (+a.horas_estimadas||0) - (TOT[a.id]||0)/60); if(!resto) return;
+      let i0 = dia(a.data_inicio || a.prazo); if(i0 < HOJE) i0 = HOJE; let f0 = dia(a.prazo); if(f0 < HOJE) f0 = somaD(HOJE, 4); if(f0 < i0) f0 = i0;
+      const n = Math.max(1, uteis(i0, f0)), dentro = uteis(i0, f0 < fim4 ? f0 : fim4); m[a.responsavel] = (m[a.responsavel]||0) + resto * dentro / n; });
+    const cats = Object.keys(m).filter(l => m[l] > 0).sort((a,b) => m[b]-m[a]); return cats.length ? {cats: cats.map(pnome), v: cats.map(l => 100*m[l]/cap), limite:100, nota: cats.map(l => `${fmtN(m[l])} h de ${cap} h`), ex:`Não depende do período escolhido: de ${dmy(HOJE)} a ${dmy(fim4)}.`} : null; }},
+ {id:"sprint", g:"Equipe e fluxo", n:"Velocidade da sprint", t:"linha", ag:"vem com a versão 1.1.5 do RL Demandas", d:"% do compromisso entregue em cada sprint."},
+ {id:"aus", g:"Equipe e fluxo", n:"Ausências", t:"kpi", ag:"depende de o RL Transmissor enviar as ausências", d:"Dias de ausência e liberações no período."}
+];
+const DPADRAO = [["prazo",1],["ocup",1],["retrab",1],["estReal",2],["atrResp",2],["fluxo",2],["orgao",2],["hm2",2]];
+const DTAMS = {1:"Pequeno", 2:"Médio", 3:"Largo"};
+const DPRESETS = {
+ ambar:{n:"Azul e âmbar", s1:"#2E6F9E", s2:"#F2B45A", barra:"#7AA9CF", linha:"#2E6F9E", dest:"#E08A1E"},
+ petroleo:{n:"Petróleo e areia", s1:"#1D5C63", s2:"#D9B98A", barra:"#6FA3A8", linha:"#1D5C63", dest:"#C9822B"},
+ cinza:{n:"Azul e cinza (padrão)", s1:"#24527A", s2:"#B4BEC8", barra:"#6C8EAD", linha:"#24527A", dest:"#E08A1E"},
+ roxo:{n:"Roxo e mostarda", s1:"#5B4B8A", s2:"#E0B84A", barra:"#8F82B8", linha:"#5B4B8A", dest:"#D08A1C"},
+ contraste:{n:"Alto contraste", s1:"#0B2E4F", s2:"#FFC20A", barra:"#0C7BDC", linha:"#0B2E4F", dest:"#FFC20A"}};
+const DPADROES = {liso:"Sem padrão (só cor)", listras:"Listras finas", pontos:"Pontos", xadrez:"Quadriculado"};
+const temaPadrao = () => ({...DPRESETS.cinza, preset:"cinza", pad:"liso", cont:"fino"});
+let DLAY = null, DTH = null, DRASC = null, DRTH = null;
+function carregaDash(){ if(DLAY) return;
+  const l = lerLS("rl_dash_layout", null); DLAY = Array.isArray(l) && l.length ? l.filter(x => DIND.some(i => i.id === x.id && !i.ag)) : DPADRAO.map(x => ({id:x[0], tam:x[1]}));
+  DTH = {...temaPadrao(), ...(lerLS("rl_dash_cores", null) || {})}; }
+const TT = () => DB.gav && DRTH ? DRTH : DTH;
+const contSvg = () => ({fino:'stroke="#22303A" stroke-width="0.8"', forte:'stroke="#22303A" stroke-width="1.6"', sem:'stroke="none"'})[TT().cont];
+const contCss = () => ({fino:"1px solid #22303A", forte:"2px solid #22303A", sem:"0"})[TT().cont];
+function padDef(id, cor){ const p = TT().pad; if(p === "liso") return ""; const tinta = "rgba(255,255,255,.75)";
+  const c = p === "listras" ? `<path d="M-2 2 L2 -2 M0 8 L8 0 M6 10 L10 6" stroke="${tinta}" stroke-width="1.4"/>` : p === "pontos" ? `<circle cx="2" cy="2" r="1.3" fill="${tinta}"/><circle cx="6" cy="6" r="1.3" fill="${tinta}"/>` : `<path d="M0 4 H8 M4 0 V8" stroke="${tinta}" stroke-width="1"/>`;
+  return `<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="${cor}"/>${c}</pattern>`; }
+const fill2 = id => TT().pad === "liso" ? TT().s2 : `url(#${id})`;
+function swatch2(){ const t = TT(); if(t.pad === "liso") return t.s2; const c = "rgba(255,255,255,.75)";
+  return t.pad === "listras" ? `repeating-linear-gradient(45deg,${t.s2} 0 3px,${c} 3px 4px)` : t.pad === "pontos" ? `radial-gradient(${c} 1px,${t.s2} 1.3px) 0 0/4px 4px` : `linear-gradient(${c} 1px,transparent 1px) 0 0/4px 4px,linear-gradient(90deg,${c} 1px,${t.s2} 1px) 0 0/4px 4px`; }
+const fmtD = (v, ind) => v == null ? "—" : (Math.round(v * Math.pow(10, ind.dec != null ? ind.dec : (ind.u === "%" || ind.u === " h" ? 0 : 1))) / Math.pow(10, ind.dec != null ? ind.dec : (ind.u === "%" || ind.u === " h" ? 0 : 1))).toLocaleString("pt-BR") + (ind.u || "");
+const curtoTxt = (s, n = 11) => { s = String(s); return s.length > n ? s.slice(0, n-1) + "…" : s; };
+
+// ---- desenho de cada indicador
+function corpoD(ind, P, S, Pc){
+  if(ind.ag) return `<div class="sd">Aguardando dado: ${esc(ind.ag)}.</div>`;
+  if(ind.t === "kpi"){
+    const r = ind.f(P), rc = Pc.fim < INICIO_REG ? null : ind.f(Pc);
+    if(!r || r.v == null) return `<div class="sd">Sem registro no período.</div>`;
+    let delta = `<span class="peq info">vs ${esc(rotuloComp(Pc, DB.per))}: sem registro</span>`;
+    if(rc && rc.v != null){ const dif = r.v - rc.v, melhor = ind.bom === "neu" || Math.abs(dif) < 1e-9 ? null : (ind.bom === "alto" ? dif > 0 : dif < 0);
+      delta = `<span class="delta ${melhor === null ? "neu" : melhor ? "bom" : "ruim"}">${dif >= 0 ? "▲" : "▼"} ${fmtN(Math.abs(dif))}${ind.u === "%" ? " p.p." : ind.u}${melhor === null ? "" : melhor ? " · melhor" : " · pior"}</span> <span class="dexp">vs ${esc(rotuloComp(Pc, DB.per))} (${fmtD(rc.v, ind)})</span>`; }
+    const pts = S.filter(s => !s.futuro).map(s => { const x = ind.f(s); return x ? x.v : null; });
+    const val = pts.filter(v => v != null); let sp = "";
+    if(val.length > 1){ const mn = Math.min(...val), mx = Math.max(...val), W = 160, n = pts.length; const X = i => n > 1 ? i * W / (n-1) : W/2, Y = v => 36 - ((v - mn) / (mx - mn || 1)) * 30;
+      sp = `<svg viewBox="-4 0 168 40" style="width:100%;height:40px"><polyline points="${pts.map((v,i) => v == null ? "" : X(i)+","+Y(v)).filter(Boolean).join(" ")}" fill="none" stroke="${TT().linha}" stroke-width="2.5"/>${pts.map((v,i) => v == null ? "" : `<circle cx="${X(i)}" cy="${Y(v)}" r="${i === pts.length-1 ? 3.8 : 2.2}" fill="${i === pts.length-1 ? TT().dest : TT().linha}" stroke="#22303A" stroke-width=".6"/>`).join("")}</svg><div class="dexp">Tendência: ${S.filter(s => !s.futuro).map(s => s.rot).join(" · ")}</div>`; }
+    return `<div class="big">${fmtD(r.v, ind)}</div><div>${delta}</div>${r.ex ? `<div class="dexp">${r.ex}</div>` : ""}${sp}`;
+  }
+  const r = ind.f(P, S);
+  if(!r) return `<div class="sd">Sem registro no período.</div>`;
+  if(ind.t === "barras"){ const mx = Math.max(...r.v, r.limite || 0) || 1;
+    return r.cats.map((c, i) => { const over = r.limite && r.v[i] > r.limite;
+      return `<div class="bh" title="${esc(c)}${r.nota ? " · " + esc(r.nota[i]) : ""}"><span>${esc(c)}</span><div class="tr"><i style="width:${Math.max(1, r.v[i]/mx*100)}%;background:${over ? TT().dest : TT().barra};border:${contCss()}"></i></div><span>${fmtD(r.v[i], ind)}${over ? " ⚠" : ""}${r.nota ? ` <span class="dexp">· ${esc(r.nota[i])}</span>` : ""}</span></div>`; }).join("")
+      + (r.limite ? `<div class="dexp">Cor de destaque e ⚠ = acima de ${r.limite}%.</div>` : "") + (r.ex ? `<div class="dexp">${esc(r.ex)}</div>` : ""); }
+  if(ind.t === "linha"){ const vs = r.v, ok = vs.filter(v => v != null), mn = Math.min(...ok) * .9, mx = Math.max(...ok) * 1.05 || 1, W = 300, H = 110;
+    const X = i => 22 + i * (W - 34) / Math.max(1, vs.length - 1), Y = v => H - 20 - ((v - mn) / (mx - mn || 1)) * (H - 34);
+    const pl = vs.map((v,i) => v == null ? null : X(i) + "," + Y(v)).filter(Boolean).join(" ");
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:130px">${[0,.5,1].map(f => `<line x1="20" x2="${W-10}" y1="${Y(mn+(mx-mn)*f)}" y2="${Y(mn+(mx-mn)*f)}" stroke="#E6E9EC"/>`).join("")}<polyline points="${pl}" fill="none" stroke="${TT().linha}" stroke-width="2.5"/>`
+      + vs.map((v,i) => v == null ? "" : `<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${i === vs.length-1 ? TT().dest : "#fff"}" stroke="#22303A"/><text x="${X(i)}" y="${Y(v)-7}" font-size="9.5" text-anchor="middle" fill="#22303A">${fmtD(v, ind).replace(ind.u||"", "")}</text>`).join("")
+      + r.cats.map((x,i) => `<text x="${X(i)}" y="${H-4}" font-size="10" text-anchor="middle" fill="#5A6570">${esc(x)}</text>`).join("") + `</svg><div class="dexp">Valores em${ind.u}.</div>`; }
+  // duas séries
+  const cats = r.cats, a = r.a, b = r.b, mx = Math.max(...a, ...b) || 1, slot = 84, W = Math.max(420, cats.length * slot + 30), H = 140, bw = 15, nch = 13;
+  const X = i => 26 + i * slot + (slot - 2*bw - 2)/2, Y = v => H - 24 - (v / mx) * (H - 40), idp = "p" + ind.id;
+  return `<div class="dleg"><span><i style="background:${TT().s1};border:${contCss()}"></i>${ind.s[0]}</span><span><i style="background:${swatch2()};border:${contCss()}"></i>${ind.s[1]}</span></div>
+    <div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="150" style="max-width:none"><defs>${padDef(idp, TT().s2)}</defs>
+    <line x1="20" x2="${W-6}" y1="${H-24}" y2="${H-24}" stroke="#8D949B"/>${cats.map((c, i) => `<rect x="${X(i)}" y="${Y(a[i])}" width="${bw}" height="${H-24-Y(a[i])}" fill="${TT().s1}" ${contSvg()}/><rect x="${X(i)+bw+2}" y="${Y(b[i])}" width="${bw}" height="${H-24-Y(b[i])}" fill="${fill2(idp)}" ${contSvg()}/>`
+      + (a[i] ? `<text x="${X(i)+bw/2}" y="${Y(a[i])-3}" font-size="9" text-anchor="middle" fill="#22303A">${Math.round(a[i])}</text>` : "") + (b[i] ? `<text x="${X(i)+bw*1.5+2}" y="${Y(b[i])-3}" font-size="9" text-anchor="middle" fill="#22303A">${Math.round(b[i])}</text>` : "")
+      + `<text x="${X(i)+bw}" y="${H-10}" font-size="9.5" text-anchor="middle" fill="#5A6570"><title>${esc(c)}</title>${esc(curtoTxt(c, nch))}</text>`).join("")}</svg></div>
+    <div class="dexp">Total: ${ind.s[0]} ${fmtD(a.reduce((x,y) => x+y, 0), ind)} · ${ind.s[1]} ${fmtD(b.reduce((x,y) => x+y, 0), ind)}</div>${r.ex ? `<div class="dexp">${esc(r.ex)}</div>` : ""}`;
+}
+// ---- tela
+function tDash(){
+  carregaDash(); if(!DB.ref) DB.ref = new Date(HOJE);
+  const P = perDash(DB.ref, DB.per), S = subPer(P, DB.per), Pc = perComp(P, DB.per), ops = opcoesRec(DB.rec);
+  if(DB.rec !== "geral" && DB.rec !== "natureza" && !ops.some(o => o[0] === DB.recV)) DB.recV = ops.length ? ops[0][0] : "";
+  const recTxt = DB.rec === "geral" || DB.rec === "natureza" ? textoFiltro() : DREC[DB.rec] + ": " + ((ops.find(o => o[0] === DB.recV)||[,""])[1]);
+  estiloPaginaR2({cab: "Dashboard de indicadores · " + rotuloPer(P, DB.per), rod: "Dashboard de indicadores"});
+  C().innerHTML = `<div class="dashcorpo">
+   <div class="lin nao-imprime" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><span style="margin-left:auto"></span>
+    <button class="btn" id="dPers">⚙ Personalizar</button><button class="btn" id="dPdf">🖨 PDF</button><button class="btn" id="dXls">⬇ Excel</button></div>
+   <div class="dbar"><div class="seg">${Object.entries(DPER).map(([k,t]) => `<button data-per="${k}" class="${DB.per === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    ${DB.per === "livre" ? `<input type="date" id="dDe" value="${iso(P.ini)}"> a <input type="date" id="dAte" value="${iso(P.fim)}">` : `<button class="btn" data-nav="-1" title="Anterior">◀</button><b>${rotuloPer(P, DB.per)}</b><button class="btn" data-nav="1" title="Próximo">▶</button>`}
+    <span style="margin-left:auto"></span>
+    <label>Ver por <select id="dRec">${Object.entries(DREC).map(([k,t]) => `<option value="${k}" ${DB.rec === k ? "selected" : ""} ${k === "natureza" ? "disabled" : ""}>${t}</option>`).join("")}</select></label>
+    ${ops.length ? `<select id="dRecV">${ops.map(([v,t]) => `<option value="${esc(v)}" ${DB.recV === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>` : ""}
+    <label>Comparar com <select id="dComp"><option value="ant" ${DB.comp === "ant" ? "selected" : ""}>período anterior</option><option value="ano" ${DB.comp === "ano" ? "selected" : ""}>mesmo período do ano passado</option></select></label></div>
+   <div class="dtit-imp">Dashboard de indicadores<span>${rotuloPer(P, DB.per)} · ${esc(recTxt)} · comparado com ${esc(rotuloComp(Pc, DB.per))} · dados de ${dmy(new Date(D.gerado_em))}</span></div>
+   ${P.ini < INICIO_REG ? `<div class="info nao-imprime" style="margin-bottom:8px">O registro no RL Demandas começa em 09/11/2026: antes disso os indicadores mostram "sem registro". As horas detalhadas cobrem os últimos ${D.dias_horas_detalhe || 180} dias.</div>` : ""}
+   <div class="dgrid">${DLAY.map(l => { const ind = DIND.find(x => x.id === l.id); if(!ind) return ""; return `<div class="ind t${l.tam}"><h4>${esc(ind.n)}<span class="i" title="${esc(ind.d)}">i</span></h4>${corpoD(ind, P, S, Pc)}</div>`; }).join("") || `<div class="vazio">Nenhum indicador visível. Use ⚙ Personalizar.</div>`}</div>
+   <p class="info nao-imprime" style="margin-top:8px">O filtro 🏢 Setores do topo vale aqui. Ele não é uma permissão: quem tem a senha do painel vê todos os setores. O layout e as cores ficam guardados só neste aparelho (⚙ Personalizar › Exportar/Importar configuração).</p></div>
+   ${DB.gav ? gavDash() : ""}`;
+  C().insertAdjacentHTML("afterbegin", barraFiltro()); ligarFiltro();
+  ligarDash(P, S, Pc);
+}
+function gavDash(){ const R = DRASC, vis = new Set(R.map(x => x.id)), grupos = [...new Set(DIND.map(i => i.g))], ab = DB.aba;
+  return `<div class="gav"><div class="cab"><b>⚙ Personalizar o dashboard</b><span style="margin-left:auto"></span><button class="btn" data-g="x">✕</button></div>
+   <div class="seg"><button data-g="aba" data-k="ind" class="${ab === "ind" ? "on" : ""}">Indicadores</button><button data-g="aba" data-k="cor" class="${ab === "cor" ? "on" : ""}">🎨 Cores e padrões</button></div>
+   <div class="corpo">${ab === "cor" ? gavCores() : `<div class="ggrp" style="margin-top:0">Visíveis, na ordem em que aparecem (${R.length})</div>
+    ${R.map((l, i) => { const ind = DIND.find(x => x.id === l.id); return `<div class="gi"><input type="checkbox" checked data-g="tira" data-id="${l.id}"><span>${esc(ind.n)}<br><span class="d">${ind.g}</span></span><select data-g="tam" data-i="${i}">${Object.entries(DTAMS).map(([k,t]) => `<option value="${k}" ${l.tam == k ? "selected" : ""}>${t}</option>`).join("")}</select><span style="white-space:nowrap"><button class="btn" data-g="mov" data-i="${i}" data-k="-1" ${i ? "" : "disabled"}>▲</button><button class="btn" data-g="mov" data-i="${i}" data-k="1" ${i < R.length-1 ? "" : "disabled"}>▼</button></span></div>`; }).join("") || '<p class="info">Nenhum indicador visível.</p>'}
+    <div class="ggrp">Adicionar mais indicadores (${DIND.filter(i => !vis.has(i.id)).length})</div>
+    <input placeholder="🔎 Procurar indicador…" id="gBusca" style="width:100%;margin:4px 0;padding:6px 8px;border:1px solid #C3CAD0;border-radius:5px">
+    ${grupos.map(g => { const L = DIND.filter(i => i.g === g && !vis.has(i.id)); return L.length ? `<div class="ggrp">${g}</div>` + L.map(ind => `<div class="gi ${ind.ag ? "agu" : ""}" data-t="${esc((ind.n + " " + ind.d).toLowerCase())}"><input type="checkbox" data-g="add" data-id="${ind.id}" ${ind.ag ? "disabled" : ""}><span>${esc(ind.n)}<br><span class="d">${esc(ind.d)}</span></span>${ind.ag ? `<span class="ag" title="${esc(ind.ag)}">aguardando dado</span>` : "<span></span>"}<span></span></div>`).join("") : ""; }).join("")}`}
+   </div>
+   <div class="rod"><button class="btn" data-g="exp">⤓ Exportar configuração</button><button class="btn" data-g="imp">⤒ Importar</button><span style="flex:1"></span>
+    <button class="btn" data-g="padrao">Restaurar padrão</button><button class="btn" data-g="x">Cancelar</button><button class="btn p" data-g="salva">Salvar meu painel</button></div></div>`; }
+function gavCores(){ const t = DRTH, P = perDash(DB.ref, DB.per);
+  return `<div class="ggrp" style="margin-top:0">Paleta pronta</div>${Object.entries(DPRESETS).map(([k,p]) => `<label class="gi" style="grid-template-columns:22px minmax(0,1fr) auto;cursor:pointer"><input type="radio" name="pre" data-g="preset" data-k="${k}" ${t.preset === k ? "checked" : ""}><span>${p.n}</span><span style="display:flex;gap:3px">${[p.s1,p.s2,p.barra,p.dest].map(c => `<i style="width:18px;height:14px;background:${c};border:1px solid #22303A;display:inline-block"></i>`).join("")}</span></label>`).join("")}
+   <div class="ggrp">Ajustar cada cor</div>${[["s1","1ª série (ex.: Estimado, Interno)"],["s2","2ª série (ex.: Realizado, Externo)"],["barra","Barras simples"],["linha","Linhas"],["dest","Destaque (ponto atual, acima do limite)"]].map(([k,n]) => `<div class="gi" style="grid-template-columns:minmax(0,1fr) auto"><span>${n}</span><input type="color" data-gc="cor" data-k="${k}" value="${t[k]}" style="width:46px;height:30px;padding:2px"></div>`).join("")}
+   <div class="ggrp">Padrão na 2ª série</div><select data-gc="pad" style="width:100%;padding:6px">${Object.entries(DPADROES).map(([k,n]) => `<option value="${k}" ${t.pad === k ? "selected" : ""}>${n}</option>`).join("")}</select>
+   <div class="ggrp">Contorno das barras</div><select data-gc="cont" style="width:100%;padding:6px"><option value="fino" ${t.cont === "fino" ? "selected" : ""}>Fino (preto)</option><option value="forte" ${t.cont === "forte" ? "selected" : ""}>Forte (preto)</option><option value="sem" ${t.cont === "sem" ? "selected" : ""}>Sem contorno</option></select>
+   <div class="ggrp">Prévia</div><div class="ind" style="min-height:0">${corpoD(DIND.find(x => x.id === "estReal"), P, subPer(P, DB.per), perComp(P, DB.per))}</div>
+   <p class="info">As paletas prontas evitam vermelho × verde. Valem só para o Dashboard deste aparelho.</p>`; }
+function ligarDash(P, S, Pc){
+  const el = C(), $q = s => el.querySelector(s);
+  el.querySelectorAll("[data-per]").forEach(b => b.onclick = () => { DB.per = b.dataset.per; if(DB.per === "livre" && !DB.de){ const p = perDash(DB.ref, "mes"); DB.de = iso(p.ini); DB.ate = iso(p.lim); } tDash(); });
+  el.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => { const d = new Date(DB.ref), k = +b.dataset.nav;
+    if(DB.per === "semana") d.setDate(d.getDate() + 7*k); else if(DB.per === "mes") d.setMonth(d.getMonth() + k); else if(DB.per === "semestre") d.setMonth(d.getMonth() + 6*k); else d.setFullYear(d.getFullYear() + k); DB.ref = d; tDash(); });
+  if($q("#dDe")) $q("#dDe").onchange = e => { DB.de = e.target.value; tDash(); };
+  if($q("#dAte")) $q("#dAte").onchange = e => { DB.ate = e.target.value; tDash(); };
+  $q("#dRec").onchange = e => { DB.rec = e.target.value; DB.recV = ""; tDash(); };
+  if($q("#dRecV")) $q("#dRecV").onchange = e => { DB.recV = e.target.value; tDash(); };
+  $q("#dComp").onchange = e => { DB.comp = e.target.value; tDash(); };
+  $q("#dPers").onclick = () => { DRASC = DLAY.map(x => ({...x})); DRTH = {...DTH}; DB.gav = true; DB.aba = "ind"; tDash(); };
+  $q("#dPdf").onclick = () => window.print();
+  $q("#dXls").onclick = () => excelDash(P, S, Pc);
+  const g = el.querySelector(".gav"); if(!g) return;
+  g.querySelectorAll("[data-g]").forEach(b => { const k = b.dataset.g;
+    const fn = () => {
+      if(k === "x"){ DB.gav = false; }
+      if(k === "aba"){ DB.aba = b.dataset.k; }
+      if(k === "tira"){ DRASC = DRASC.filter(x => x.id !== b.dataset.id); }
+      if(k === "add"){ const ind = DIND.find(x => x.id === b.dataset.id); DRASC.push({id: ind.id, tam: ind.t === "kpi" ? 1 : 2}); }
+      if(k === "mov"){ const i = +b.dataset.i, j = i + (+b.dataset.k); [DRASC[i], DRASC[j]] = [DRASC[j], DRASC[i]]; }
+      if(k === "padrao"){ DRASC = DPADRAO.map(x => ({id:x[0], tam:x[1]})); DRTH = temaPadrao(); }
+      if(k === "preset"){ DRTH = {...DRTH, ...DPRESETS[b.dataset.k], preset: b.dataset.k}; delete DRTH.n; }
+      if(k === "salva"){ DLAY = DRASC.map(x => ({...x})); DTH = {...DRTH}; gravarLS("rl_dash_layout", DLAY); gravarLS("rl_dash_cores", DTH); DB.gav = false; }
+      if(k === "exp"){ baixarArq(`RL Dashboard configuracao ${iso(new Date())}.json`, JSON.stringify({formato:"rl-dashboard", v:1, layout: DRASC, cores: DRTH}, null, 1), "application/json"); return; }
+      if(k === "imp"){ escolherArq(".json", async f => { try { const d = JSON.parse(await f.text()); if(d.formato !== "rl-dashboard") throw 0;
+          DRASC = d.layout.filter(x => DIND.some(i => i.id === x.id && !i.ag)); DRTH = {...temaPadrao(), ...d.cores}; tDash(); alert("Configuração importada. Clique em Salvar meu painel para guardar."); } catch(e) { alert("Arquivo inválido: escolha um arquivo gerado por \"Exportar configuração\"."); } }); return; }
+      tDash(); };
+    if(b.tagName === "SELECT") b.onchange = () => { if(k === "tam"){ DRASC[+b.dataset.i].tam = +b.value; tDash(); } }; else if(b.type === "checkbox" || b.type === "radio") b.onchange = fn; else b.onclick = fn; });
+  g.querySelectorAll("[data-gc]").forEach(x => x.onchange = () => { const k = x.dataset.gc; if(k === "cor"){ DRTH[x.dataset.k] = x.value; DRTH.preset = "pers"; } else DRTH[k] = x.value; tDash(); });
+  const bs = g.querySelector("#gBusca"); if(bs) bs.oninput = () => { const q = bs.value.toLowerCase(); g.querySelectorAll(".gi[data-t]").forEach(r => r.classList.toggle("oculto", !!q && !r.dataset.t.includes(q))); };
+}
+function baixarArq(nomeArq, conteudo, tipo){ const a = document.createElement("a"); a.href = URL.createObjectURL(conteudo instanceof Blob ? conteudo : new Blob([conteudo], {type: tipo})); a.download = nomeArq; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+function escolherArq(accept, fn){ const i = document.createElement("input"); i.type = "file"; i.accept = accept; i.onchange = () => i.files[0] && fn(i.files[0]); i.click(); }
+// ---- Excel (.xlsx gerado no navegador, sem biblioteca)
+function excelDash(P, S, Pc){
+  const lin = [["Dashboard de indicadores · RL Demandas web"], [`Período: ${rotuloPer(P, DB.per)} · Comparação: ${rotuloComp(Pc, DB.per)} · Dados de ${dmy(new Date(D.gerado_em))}`], [], ["Indicador","Grupo","Categoria / parte do período","Série","Valor","Unidade"]];
+  DLAY.forEach(l => { const ind = DIND.find(x => x.id === l.id); if(!ind || ind.ag) return; const u = (ind.u || "").trim();
+    if(ind.t === "kpi"){ const r = ind.f(P), rc = Pc.fim < INICIO_REG ? null : ind.f(Pc); lin.push([ind.n, ind.g, rotuloPer(P, DB.per), "Valor", r ? +r.v.toFixed(2) : "sem registro", u]);
+      lin.push([ind.n, ind.g, rotuloComp(Pc, DB.per), "Comparação", rc ? +rc.v.toFixed(2) : "sem registro", u]);
+      S.filter(s => !s.futuro).forEach(s => { const x = ind.f(s); lin.push([ind.n, ind.g, s.rot, "Tendência", x ? +x.v.toFixed(2) : "sem registro", u]); }); return; }
+    const r = ind.f(P, S); if(!r){ lin.push([ind.n, ind.g, "", "", "sem registro", u]); return; }
+    if(ind.t === "duas") r.cats.forEach((c,i) => { lin.push([ind.n, ind.g, c, ind.s[0], +(+r.a[i]).toFixed(2), u]); lin.push([ind.n, ind.g, c, ind.s[1], +(+r.b[i]).toFixed(2), u]); });
+    else r.cats.forEach((c,i) => lin.push([ind.n, ind.g, c, "", r.v[i] == null ? "" : +(+r.v[i]).toFixed(2), u])); });
+  baixarArq(`Dashboard ${rotuloPer(P, DB.per).replace(/[\\/:*?"<>|]/g, "-")}.xlsx`, xlsx([{nome:"Indicadores", linhas: lin, larg:[34,16,30,14,12,10], negrito:[0,3]}]));
+}
+function crc32(b){ let c, t = crc32.t; if(!t){ t = crc32.t = []; for(let n = 0; n < 256; n++){ c = n; for(let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } }
+  let x = 0xFFFFFFFF; for(let i = 0; i < b.length; i++) x = t[(x ^ b[i]) & 255] ^ (x >>> 8); return (x ^ 0xFFFFFFFF) >>> 0; }
+function zipar(arqs){ // [{nome, dados(Uint8Array)}] sem compressão
+  const enc = new TextEncoder(), partes = [], central = []; let pos = 0;
+  const u16 = n => [n & 255, (n >>> 8) & 255], u32 = n => [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255];
+  arqs.forEach(f => { const nm = enc.encode(f.nome), d = f.dados, c = crc32(d);
+    const loc = new Uint8Array([...u32(0x04034b50), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(d.length), ...u32(d.length), ...u16(nm.length), ...u16(0)]);
+    partes.push(loc, nm, d);
+    central.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(d.length), ...u32(d.length), ...u16(nm.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(pos)]), nm);
+    pos += loc.length + nm.length + d.length; });
+  const tamC = central.reduce((t, x) => t + x.length, 0);
+  const fim = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(arqs.length), ...u16(arqs.length), ...u32(tamC), ...u32(pos), ...u16(0)]);
+  return new Blob([...partes, ...central, fim], {type: "application/zip"});
+}
+function xlsx(planilhas){ // planilhas: [{nome, linhas:[[...]], larg:[], negrito:[índices de linha]}]
+  const enc = new TextEncoder(), x = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const col = i => { let s = ""; i++; while(i){ const m = (i-1) % 26; s = String.fromCharCode(65+m) + s; i = Math.floor((i-1)/26); } return s; };
+  const sheets = planilhas.map(p => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
+    + (p.larg ? `<cols>${p.larg.map((w,i) => `<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols>` : "") + `<sheetData>`
+    + p.linhas.map((l, r) => `<row r="${r+1}">` + l.map((v, c) => { const ref = col(c) + (r+1), s = (p.negrito||[]).includes(r) ? ' s="1"' : "";
+        return typeof v === "number" ? `<c r="${ref}"${s}><v>${v}</v></c>` : v === "" || v == null ? "" : `<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${x(v)}</t></is></c>`; }).join("") + `</row>`).join("") + `</sheetData></worksheet>`);
+  const f = [
+   ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${planilhas.map((_,i) => `<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
+   ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+   ["xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${planilhas.map((p,i) => `<sheet name="${x(p.nome)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`],
+   ["xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${planilhas.map((_,i) => `<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${planilhas.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+   ["xl/styles.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf fontId="0"/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>`],
+   ...sheets.map((s,i) => [`xl/worksheets/sheet${i+1}.xml`, s])];
+  return zipar(f.map(([nome, t]) => ({nome, dados: enc.encode(t)})));
+}
+
+// ================================================================ EXPORTAR PARA O MICROSOFT PROJECT (XML/MSPDI gerado no navegador)
+let FP = {per:"mes", mes:"", de:"", ate:"", grp:"etapa", conc:true, abe:true, apo:true, coo:false, base:true, hrs:true, not:true, aba:"prev"};
+const ORDEM_ETAPA = ["Estudo preliminar","As built","Anteprojeto","Executivo","Projeto executivo","Revisão","Sem etapa"];
+const sIso = d => d ? iso(d) : "";
+const addS = (s, n) => iso(somaD(dia(s), n));
+function diasUteisS(a, b){ if(!a || !b || b < a) return 0; let n = 0; for(let d = dia(a); d <= dia(b); d = somaD(d,1)){ const w = d.getDay(); if(w !== 0 && w !== 6) n++; } return n; }
+const brP = s => s ? s.slice(8,10) + "/" + s.slice(5,7) + "/" + s.slice(2,4) : "";
+const hmP = h => { const m = Math.round(h*60); return `PT${Math.floor(m/60)}H${m%60}M0S`; };
+const HOJE_S = () => iso(HOJE);
+function pjAtiv(a){ // atividade do retrato → formato da exportação
+  const lanc = {}; D.horas_totais.filter(t => t.atividade_id === a.id).forEach(t => lanc[t.login] = (lanc[t.login]||0) + t.minutos/60);
+  const ck = a.checklist || [], c = classe(a);
+  return {id: a.id, setor: (SE[a.setor]||{}).sigla || a.setor, setorId: a.setor, tipo: c === "P" ? "projeto" : c === "A" ? "apoio" : "coordenação", titulo: a.titulo, obra: a.obra_id, disc: a.disciplina_id, etapa: a.etapa || "",
+    resp: a.responsavel, ini: String(a.data_inicio || a.prazo).slice(0,10), prazo: String(a.prazo).slice(0,10), ini_o: String(a.inicio_original || a.data_inicio || a.prazo).slice(0,10),
+    prazo_o: String(a.prazo_original || a.prazo).slice(0,10), concl: a.concluida_em ? String(a.concluida_em).slice(0,10) : "", chk: ck.length ? Math.round(100 * ck.filter(x => x.feito).length / ck.length) : 0,
+    est: +a.horas_estimadas || 0, lanc, ev: (EV[a.id]||[]).filter(e => e.tipo === "reprogramacao").map(e => ({de: String(e.fim_de||"").slice(0,10), para: String(e.fim_para||"").slice(0,10), motivo: e.motivo || "", origem: e.origem || ""}))};
+}
+function situacaoP(a){ if(a.concl) return "concluida"; if(a.prazo < HOJE_S()) return "vencida"; if(a.chk > 0 || a.ini <= HOJE_S()) return "andamento"; return "afazer"; }
+function datasP(a){ const ini = a.ini, fim = a.concl ? (a.concl < ini ? ini : a.concl) : a.prazo; return {ini, fim, dur: Math.max(1, diasUteisS(ini, fim))}; }
+function opcoesP(){
+  let de, ate, rotulo;
+  if(FP.per === "mes"){ const m = FP.mes || HOJE_S().slice(0,7); de = m + "-01"; ate = iso(new Date(+m.slice(0,4), +m.slice(5,7), 0)); rotulo = m; }
+  else if(FP.per === "int"){ de = FP.de || "2026-11-09"; ate = FP.ate || HOJE_S(); rotulo = brP(de) + " a " + brP(ate); }
+  else { de = "2026-11-09"; ate = "2099-12-31"; rotulo = "desde 09-11-2026"; }
+  return {...FP, de, ate, rotulo, setores: [...SEL].map(s => (SE[s]||{}).sigla || s)};
+}
+function selecionarP(op){
+  return visiveis().filter(x => x.prazo).map(pjAtiv).filter(a => {
+    const s = situacaoP(a);
+    if(s === "concluida" && !op.conc) return false;
+    if(s !== "concluida" && !op.abe) return false;
+    if(a.tipo === "apoio" && !op.apo) return false;
+    if(a.tipo === "coordenação" && !op.coo) return false;
+    const fimReal = a.concl || (a.prazo < HOJE_S() ? HOJE_S() : a.prazo);
+    return a.ini <= op.ate && fimReal >= op.de; });
+}
+function arvoreP(lista, grp){
+  const nomeObra = id => id ? obraNome(id) : "SEM OBRA (COORDENAÇÃO)";
+  const nomeDisc = id => { const d = DI[id]; return d ? d.sigla + " · " + (d.nome_curto || "") : "Sem disciplina"; };
+  const niveis = grp === "etapa" ? [a => a.etapa || "Sem etapa"] : grp === "disc" ? [a => nomeDisc(a.disc)] : [a => a.etapa || "Sem etapa", a => nomeDisc(a.disc)];
+  const raiz = {filhos: new Map()};
+  for(const a of lista){ let n = raiz; for(const c of [nomeObra(a.obra), ...niveis.map(f => f(a))]){ if(!n.filhos.has(c)) n.filhos.set(c, {nome: c, filhos: new Map(), ativ: []}); n = n.filhos.get(c); } n.ativ.push(a); }
+  const ordena = (arr, nivel) => arr.sort((x, y) => (nivel === 1 && grp !== "disc") ? ORDEM_ETAPA.indexOf(x.nome) - ORDEM_ETAPA.indexOf(y.nome) || x.nome.localeCompare(y.nome, "pt") : x.nome.localeCompare(y.nome, "pt"));
+  const linhas = [];
+  (function rec(no, nivel, pref){ ordena([...no.filhos.values()], nivel).forEach((f, i) => {
+      const num = (pref ? pref + "." : "") + (i+1), ini = linhas.length; linhas.push({tipo:"resumo", nivel: nivel+1, nome: f.nome, num});
+      rec(f, nivel+1, num);
+      f.ativ.sort((x, y) => x.ini.localeCompare(y.ini)).forEach((a, j) => linhas.push({tipo:"tarefa", nivel: nivel+2, nome: a.titulo, a, num: num + "." + (f.filhos.size + j + 1)}));
+      const fl = linhas.slice(ini+1).filter(l => l.tipo === "tarefa");
+      linhas[ini].ini = fl.reduce((m, l) => datasP(l.a).ini < m ? datasP(l.a).ini : m, "9999");
+      linhas[ini].fim = fl.reduce((m, l) => datasP(l.a).fim > m ? datasP(l.a).fim : m, "0000"); }); })(raiz, 0, "");
+  return linhas;
+}
+const TXTF = {codigo:188743731, tipo:188743734, setor:188743737, sit:188743740};
+const NOME_SITP = {concluida:"Concluída", andamento:"Em andamento", afazer:"A fazer", vencida:"Vencida"};
+function gerarXMLP(op, linhas){
+  const usados = [...new Set(linhas.filter(l => l.tipo === "tarefa").map(l => l.a.resp))];
+  const recursos = usados.map((login, i) => { const u = U[login] || {nome: login, setor: ""}; return {uid: i+1, login, nome: u.nome, setor: (SE[u.setor]||{}).sigla || u.setor || ""}; });
+  const ruid = l => (recursos.find(r => r.login === l)||{}).uid;
+  const T = (n, v) => `<${n}>${esc(v)}</${n}>`;
+  const titulo = `RL Demandas — ${op.setores.join(", ")} — ${op.rotulo}`;
+  const inicioProj = linhas.length ? linhas.filter(l => l.tipo === "resumo" && l.nivel === 1).reduce((m, l) => l.ini < m ? l.ini : m, "9999") : op.de;
+  let x = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Project xmlns="http://schemas.microsoft.com/project">\n`;
+  x += T("SaveVersion",14) + T("Name", titulo + ".xml") + T("Title", titulo) + T("Author","RL Demandas web") + T("CreationDate", HOJE_S() + "T08:00:00") + T("ScheduleFromStart",1)
+     + T("StartDate", inicioProj + "T08:00:00") + T("CalendarUID",1) + T("DefaultStartTime","08:00:00") + T("DefaultFinishTime","17:00:00") + T("MinutesPerDay",480) + T("MinutesPerWeek",2400) + T("DaysPerMonth",20) + "\n";
+  x += "<ExtendedAttributes>" + [["codigo","Text1","Código RL"],["tipo","Text2","Tipo"],["setor","Text3","Setor"],["sit","Text4","Situação RL"]].map(([k,f,al]) => `<ExtendedAttribute>${T("FieldID",TXTF[k])}${T("FieldName",f)}${T("Alias",al)}</ExtendedAttribute>`).join("") + "</ExtendedAttributes>\n";
+  const wt = "<WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes>";
+  x += "<Calendars><Calendar><UID>1</UID><Name>Padrão</Name><IsBaseCalendar>1</IsBaseCalendar><BaseCalendarUID>-1</BaseCalendarUID><WeekDays>"
+     + [1,2,3,4,5,6,7].map(d => (d === 1 || d === 7) ? `<WeekDay><DayType>${d}</DayType><DayWorking>0</DayWorking></WeekDay>` : `<WeekDay><DayType>${d}</DayType><DayWorking>1</DayWorking>${wt}</WeekDay>`).join("") + "</WeekDays></Calendar></Calendars>\n<Tasks>\n";
+  const atrib = [];
+  linhas.forEach((l, i) => { const uid = i+1;
+    if(l.tipo === "resumo"){ const dur = Math.max(1, diasUteisS(l.ini, l.fim));
+      x += `<Task>${T("UID",uid)}${T("ID",uid)}${T("Name",l.nome)}${T("Type",1)}${T("OutlineNumber",l.num)}${T("OutlineLevel",l.nivel)}${T("Start",l.ini+"T08:00:00")}${T("Finish",l.fim+"T17:00:00")}${T("Duration",hmP(dur*8))}${T("DurationFormat",7)}${T("Milestone",0)}${T("Summary",1)}</Task>\n`; return; }
+    const a = l.a, d = datasP(a), s = situacaoP(a), pct = s === "concluida" ? 100 : a.chk, real = Object.values(a.lanc).reduce((p, v) => p + v, 0), notas = [];
+    if(op.not && a.ev.length) notas.push("Reprogramações:\n" + a.ev.map(e => `• ${brP(e.de)} → ${brP(e.para)} · ${e.origem} · ${e.motivo}`).join("\n"));
+    if(op.hrs) notas.push(`Horas estimadas: ${a.est} h · lançadas: ${real.toFixed(1).replace(".", ",")} h`);
+    x += `<Task>${T("UID",uid)}${T("ID",uid)}${T("Name",l.nome)}${T("Type",1)}${T("OutlineNumber",l.num)}${T("OutlineLevel",l.nivel)}${T("Start",d.ini+"T08:00:00")}${T("Finish",d.fim+"T17:00:00")}${T("Duration",hmP(d.dur*8))}${T("DurationFormat",7)}`
+       + (op.hrs ? T("Work", hmP(a.est)) : "") + `${T("Milestone",0)}${T("Summary",0)}${T("PercentComplete",pct)}` + (pct > 0 ? T("ActualStart", d.ini+"T08:00:00") : "") + (s === "concluida" ? T("ActualFinish", d.fim+"T17:00:00") : "")
+       + `${T("ConstraintType",4)}${T("ConstraintDate",d.ini+"T08:00:00")}` + (notas.length ? T("Notes", notas.join("\n\n")) : "")
+       + [["codigo",a.id],["tipo",a.tipo],["setor",a.setor],["sit",NOME_SITP[s]]].map(([k,v]) => `<ExtendedAttribute>${T("FieldID",TXTF[k])}${T("Value",v)}</ExtendedAttribute>`).join("")
+       + (op.base ? `<Baseline>${T("Number",0)}${T("Start",a.ini_o+"T08:00:00")}${T("Finish",a.prazo_o+"T17:00:00")}${T("Duration",hmP(Math.max(1,diasUteisS(a.ini_o,a.prazo_o))*8))}${T("DurationFormat",7)}` + (op.hrs ? T("Work",hmP(a.est)) : "") + `</Baseline>` : "") + "</Task>\n";
+    if(ruid(a.resp)) atrib.push({task: uid, res: ruid(a.resp), est: a.est, real}); });
+  x += "</Tasks>\n<Resources>\n" + recursos.map(r => `<Resource>${T("UID",r.uid)}${T("ID",r.uid)}${T("Name",r.nome)}${T("Type",1)}${T("Initials",r.nome.split(" ").map(p => p[0]).join(""))}${T("Group",r.setor)}</Resource>`).join("\n") + "\n</Resources>\n<Assignments>\n";
+  x += atrib.map((t, i) => `<Assignment>${T("UID",i+1)}${T("TaskUID",t.task)}${T("ResourceUID",t.res)}` + (op.hrs ? T("ActualWork", hmP(t.real)) + T("Work", hmP(Math.max(t.est, t.real))) : "") + `</Assignment>`).join("\n");
+  return x + "\n</Assignments>\n</Project>\n";
+}
+let ULTIMO_XML = "", NOME_XML = "";
+function tProj(){
+  if(!FP.mes) FP.mes = HOJE_S().slice(0,7);
+  C().innerHTML = `<div class="pjw"><section class="card">
+   <h2 style="margin-top:0">📤 Exportar para o Project</h2><div class="info">Gera um arquivo .xml que o Microsoft Project abre direto. Só leitura: nada muda no RL Demandas. Os setores seguem o filtro 🏢 Setores do topo.</div>
+   <h3>Período</h3><select id="pPer"><option value="mes" ${FP.per === "mes" ? "selected" : ""}>Um mês</option><option value="int" ${FP.per === "int" ? "selected" : ""}>Período escolhido</option><option value="tudo" ${FP.per === "tudo" ? "selected" : ""}>Tudo (desde 09/11/2026)</option></select>
+   ${FP.per === "mes" ? `<div style="margin-top:6px"><input type="month" id="pMes" value="${FP.mes}"></div>` : FP.per === "int" ? `<div style="margin-top:6px;display:flex;gap:6px"><input type="date" id="pDe" value="${FP.de || "2026-11-09"}"><input type="date" id="pAte" value="${FP.ate || HOJE_S()}"></div>` : ""}
+   <div class="info" style="margin-top:4px">Entra toda atividade que tem algum dia dentro do período.</div>
+   <h3>Organização embaixo da obra</h3><select id="pGrp">${[["etapa","Obra › Etapa › Atividade"],["disc","Obra › Disciplina › Atividade"],["ed","Obra › Etapa › Disciplina › Atividade"]].map(([v,t]) => `<option value="${v}" ${FP.grp === v ? "selected" : ""}>${t}</option>`).join("")}</select>
+   <h3>O que entra</h3>${[["conc","Concluídas"],["abe","Em aberto (em andamento, a fazer, vencidas)"],["apo","Atividades de apoio (plotagem, memorial…)"],["coo","Coordenação e reuniões"],["base","Linha de base (início e prazo originais)"],["hrs","Horas: estimadas e lançadas"],["not","Nota com as reprogramações"]].map(([k,t]) => `<label class="op"><input type="checkbox" data-pk="${k}" ${FP[k] ? "checked" : ""}> ${t}</label>`).join("")}
+   <div style="margin-top:14px"><button class="btn p" id="pGerar">📤 Gerar arquivo do Project (.xml)</button></div>
+   <div class="avs">⚠ O arquivo sai <b>sem criptografia</b>: quem tiver o .xml vê obras, atividades e nomes. Não vai valor da hora nem senha.</div></section>
+   <section class="card"><div class="cont" id="pCont"></div>
+   <div class="abas2">${[["prev","Prévia (como fica no Project)"],["xml","XML"],["como","Como abrir no Project"]].map(([k,t]) => `<button data-pa="${k}" class="${FP.aba === k ? "on" : ""}">${t}</button>`).join("")}</div>
+   <div id="pPrev" class="${FP.aba === "prev" ? "" : "oculto"}"><div class="leg"><span><i style="background:#1F4E89"></i>Concluída</span><span><i style="background:#4C9BD6"></i>Em andamento</span><span><i style="background:#D5D9DE"></i>A fazer</span><span><i style="background:repeating-linear-gradient(45deg,#F28E2B 0 3px,#fff 3px 6px)"></i>Atraso (prazo → conclusão ou hoje)</span><span><i style="background:#AEB6BF;height:4px"></i>Linha de base</span><span><i style="background:#22303A;height:5px"></i>Resumo</span></div>
+    <div class="gw"><table class="g" id="pTab"></table></div><div class="info" style="margin-top:6px">As colunas acima são as que o Project mostra no Gráfico de Gantt. Código, Tipo, Setor e Situação vão nos campos Texto1–Texto4.</div></div>
+   <div id="pXml" class="${FP.aba === "xml" ? "" : "oculto"}"><button class="btn" id="pCop" style="margin-bottom:6px">📋 Copiar XML</button><textarea id="pTxt" readonly></textarea></div>
+   <div id="pComo" class="${FP.aba === "como" ? "" : "oculto"}"><ol style="margin:6px 0 0 18px;padding:0"><li>No Project: <b>Arquivo › Abrir › Procurar</b>.</li><li>No tipo de arquivo, escolha <b>Formato XML (*.xml)</b> e abra o arquivo baixado.</li><li>Se perguntar, escolha <b>Como um novo projeto</b>.</li><li>Confira e depois <b>Arquivo › Salvar como › Projeto (*.mpp)</b>.</li></ol>
+    <div class="avs">Se o Project bloquear o XML: <b>Arquivo › Opções › Central de Confiabilidade › Configurações da Central de Confiabilidade › Configurações de Formatos Herdados</b> › marcar "Permitir o carregamento de arquivos com formatos herdados ou não padrão".</div>
+    <div class="info" style="margin-top:10px">Cada exportação gera um arquivo novo e completo. Não atualiza um .mpp já existente: para o backup, salve um .mpp por exportação (ex.: <i>RL_Project_SIC_2027-01.mpp</i>).</div></div></section></div>`;
+  C().insertAdjacentHTML("afterbegin", barraFiltro()); ligarFiltro();
+  const $q = s => C().querySelector(s);
+  $q("#pPer").onchange = e => { FP.per = e.target.value; tProj(); };
+  if($q("#pMes")) $q("#pMes").onchange = e => { FP.mes = e.target.value; desenharP(); };
+  if($q("#pDe")) $q("#pDe").onchange = e => { FP.de = e.target.value; desenharP(); };
+  if($q("#pAte")) $q("#pAte").onchange = e => { FP.ate = e.target.value; desenharP(); };
+  $q("#pGrp").onchange = e => { FP.grp = e.target.value; desenharP(); };
+  C().querySelectorAll("[data-pk]").forEach(c => c.onchange = () => { FP[c.dataset.pk] = c.checked; desenharP(); });
+  C().querySelectorAll("[data-pa]").forEach(b => b.onclick = () => { FP.aba = b.dataset.pa; C().querySelectorAll("[data-pa]").forEach(z => z.classList.toggle("on", z === b));
+    $q("#pPrev").classList.toggle("oculto", FP.aba !== "prev"); $q("#pXml").classList.toggle("oculto", FP.aba !== "xml"); $q("#pComo").classList.toggle("oculto", FP.aba !== "como"); });
+  $q("#pGerar").onclick = () => baixarArq(NOME_XML, ULTIMO_XML, "application/xml;charset=utf-8");
+  $q("#pCop").onclick = async () => { try { await navigator.clipboard.writeText(ULTIMO_XML); $q("#pCop").textContent = "✔ Copiado"; } catch(e) { $q("#pTxt").select(); } };
+  desenharP();
+}
+function desenharP(){
+  const op = opcoesP(), lista = selecionarP(op), linhas = arvoreP(lista, op.grp), H = HOJE_S();
+  document.getElementById("pCont").innerHTML = `<div><b>${new Set(lista.map(a => a.obra)).size}</b>obras</div><div><b>${lista.length}</b>atividades</div><div><b>${new Set(lista.map(a => a.resp)).size}</b>recursos (pessoas)</div><div><b>${linhas.length - lista.length}</b>linhas de resumo</div>`;
+  const todas = linhas.filter(l => l.tipo === "tarefa");
+  let gi = todas.reduce((m, l) => l.a.ini < m ? l.a.ini : m, "9999"), gf = todas.reduce((m, l) => { const f = l.a.concl || (l.a.prazo < H ? H : l.a.prazo); return f > m ? f : m; }, "0000");
+  todas.forEach(l => { if(op.base && l.a.prazo_o > gf) gf = l.a.prazo_o; });
+  if(!todas.length){ gi = op.de; gf = op.de; }
+  gi = iso(semana(dia(gi)));
+  const nd = Math.round((dia(gf) - dia(gi))/864e5) + 3, px = 11, L = nd * px, x = s => Math.round((dia(s) - dia(gi))/864e5) * px;
+  let sem = ""; for(let s = gi; s <= addS(gi, nd); s = addS(s, 7)) sem += `<div class="sem" style="left:${x(s)}px"></div>`;
+  let h = `<tr><th>Id</th><th>Nome da tarefa</th><th>Duração</th><th>Início</th><th>Término</th><th>% concl.</th><th>Recursos</th><th><div style="position:relative;height:16px;width:${L}px">`;
+  for(let s = gi; s <= addS(gi, nd); s = addS(s, 7)) h += `<span style="position:absolute;left:${x(s)+2}px;font-weight:400;font-size:11px">${brP(s).slice(0,5)}</span>`;
+  h += `</div></th></tr>`;
+  linhas.forEach((l, i) => { const ind = (l.nivel-1) * 16;
+    if(l.tipo === "resumo"){ h += `<tr class="s${Math.min(l.nivel,2)}"><td class="num">${i+1}</td><td class="nome" style="padding-left:${ind+6}px">▾ ${esc(l.nome)}</td><td class="num">${Math.max(1, diasUteisS(l.ini, l.fim))} d</td><td>${brP(l.ini)}</td><td>${brP(l.fim)}</td><td></td><td></td>`
+        + `<td class="bar"><div style="position:relative;height:24px;width:${L}px">${sem}<div class="b r" style="left:${x(l.ini)}px;width:${x(addS(l.fim,1)) - x(l.ini)}px"></div><div class="hoje" style="left:${x(H)}px"></div></div></td></tr>`; return; }
+    const a = l.a, d = datasP(a), s = situacaoP(a), pct = s === "concluida" ? 100 : a.chk, u = (U[a.resp]||{}).nome || a.resp, cls = s === "concluida" ? "c" : s === "afazer" ? "f" : "a";
+    const fimBar = s === "concluida" ? (a.concl > a.prazo ? a.prazo : a.concl) : a.prazo;
+    let bar = `<div class="b ${cls}" style="left:${x(a.ini)}px;width:${Math.max(px, x(addS(fimBar,1)) - x(a.ini))}px" title="${esc(a.titulo)}"></div>`;
+    const fimAtr = s === "concluida" ? a.concl : (s === "vencida" ? H : null);
+    if(fimAtr && fimAtr > a.prazo) bar += `<div class="atr" style="left:${x(addS(a.prazo,1))}px;width:${x(addS(fimAtr,1)) - x(addS(a.prazo,1))}px"></div>`;
+    if(op.base) bar += `<div class="base" style="left:${x(a.ini_o)}px;width:${x(addS(a.prazo_o,1)) - x(a.ini_o)}px"></div>`;
+    h += `<tr><td class="num">${i+1}</td><td class="nome" style="padding-left:${ind+6}px" title="${esc(a.id + " · " + a.titulo)}">${esc(l.nome)}${a.tipo !== "projeto" ? `<span class="chip">${a.tipo}</span>` : ""}${a.ev.length && op.not ? ' <span title="Tem nota com reprogramação">📝</span>' : ""}</td>`
+       + `<td class="num">${d.dur} d</td><td>${brP(d.ini)}</td><td>${brP(d.fim)}</td><td class="num">${pct}%</td><td>${esc(u)}</td><td class="bar"><div style="position:relative;height:24px;width:${L}px">${sem}${bar}<div class="hoje" style="left:${x(H)}px"></div></div></td></tr>`; });
+  if(!linhas.length) h += `<tr><td colspan="8" style="padding:14px">Nenhuma atividade com essas opções.</td></tr>`;
+  document.getElementById("pTab").innerHTML = h;
+  ULTIMO_XML = gerarXMLP(op, linhas); document.getElementById("pTxt").value = ULTIMO_XML;
+  NOME_XML = `RL_Project_${op.setores.join("-")}_${op.rotulo.replace(/[^0-9a-z-]/gi, "_")}.xml`;
+}
+
+// ================================================================ RL LINKS — ficha de cada link de entrega (SharePoint) no formato do "Planejamento de projeto"
+// Os dados NÃO vão para o RL Demandas nem para o GitHub: ficam em arquivos .json numa pasta escolhida no computador
+// (File System Access API, Chrome/Edge). Sem pasta escolhida, trabalha só na memória desta aba.
+const LK_PADRAO0 = ["ART","Levantamento topográfico","Sondagem / geotécnico","Projeto de arquitetura","Projeto de acessibilidade","Estrutura de concreto","Estrutura metálica",
+ "Projeto de fundações","Projeto hidráulico","Projeto sanitário","Projeto de águas pluviais","Projeto de canteiro","Projeto de incêndio","Projeto de irrigação",
+ "Projeto de gases medicinais","Projeto de gás GLP","Projeto de alimentadores","Projeto elétrico de baixa tensão","Projeto de lógica","Projeto de SPDA","Projeto fotovoltaico",
+ "Projeto de iluminação externa","Projeto de subestação","Projeto de sonorização","Projeto de telefonia","Projeto de climatização","Compatibilização",
+ "Rede de abastecimento","Rede de drenagem","Rede de esgoto","Projeto de terraplenagem","Projeto de sinalização","Projeto de pavimentação","Projeto de urbanização",
+ "Projeto geométrico","Barita","Especificações","Volume orçamentário","Aprovações"];
+const LK_EST = {na:{s:"✖", t:"Não tem", bg:"#4A5560", fg:"#FFFFFF"}, dev:{s:"DEV", t:"Em desenvolvimento", bg:"#F2D64B", fg:"#22303A"},
+  rev:{s:"REV", t:"Em revisão", bg:"#C8372D", fg:"#FFFFFF"}, cc:{s:"CC", t:"Concluído", bg:"#2F6FD6", fg:"#FFFFFF"}, ass:{s:"ASS", t:"Assinado", bg:"#24527A", fg:"#FFFFFF"}};
+const LK_SIT = ["na","dev","rev","cc"];
+const LK_PALETAS = {
+  "Folha (padrão)": {na:"#4A5560", dev:"#F2D64B", rev:"#C8372D", cc:"#2F6FD6", ass:"#24527A"},
+  "Azul e laranja": {na:"#5B6770", dev:"#F6C85F", rev:"#F28E2B", cc:"#24527A", ass:"#0B2B40"},
+  "Azul e cinza": {na:"#AEB6BF", dev:"#B4D3EE", rev:"#6C8EAD", cc:"#24527A", ass:"#0B2B40"},
+  "Suave": {na:"#C3CAD0", dev:"#FBE3A1", rev:"#F5B7A8", cc:"#A9C8EE", ass:"#6C8EAD"},
+  "Alto contraste": {na:"#22303A", dev:"#FFD100", rev:"#E66100", cc:"#1A4FA0", ass:"#5D3A9B"}};
+const lkFg = hex => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (0.299*r + 0.587*g + 0.114*b) > 150 ? "#22303A" : "#FFFFFF"; };
+function lkAplicaCores(){ const c = (LK.cfg && LK.cfg.cores) || LK_PALETAS["Folha (padrão)"]; Object.keys(LK_EST).forEach(k => { if(/^#[0-9a-f]{6}$/i.test(c[k] || "")){ LK_EST[k].bg = c[k].toUpperCase(); LK_EST[k].fg = lkFg(c[k]); } }); }
+const LK_PRI = ["Baixa","Média","Alta"];
+let LK = {cfg:null, links:[], sel:null, aba:"links", marc:new Set(), dir:null, nomeDir:"", busca:"", form:null, msg:"", hist:[], filtro:null, sub:"pasta"};
+const lkId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const lkHoje = () => iso(new Date());
+const lkLink = () => LK.links.find(l => l.id === LK.sel);
+const lkDt = s => s ? dmy(dia(s)) : "—";
+function lkCfgPadrao(){ return {v:2, padrao: [...LK_PADRAO0]}; }
+function lkNovoLink(v, base){
+  return {id: lkId(), nome: (v.nome||"").trim(), endereco: (v.endereco||"").trim(), area: (v.area||"").trim(), orgao: (v.orgao||"").trim(), prioridade: v.prioridade || "Média",
+    recebido: v.recebido || "", entregue: v.entregue || "", url: (v.url||"").trim(), criado: lkHoje(),
+    disc: base ? base.map(d => ({...d})) : LK.cfg.padrao.map(n => ({nome: n, est: "", ass: false})), revisoes: []};
+}
+// ---------------- pasta no computador (IndexedDB guarda a referência da pasta)
+const lkDB = () => new Promise((ok, erro) => { const r = indexedDB.open("rl_links", 1); r.onupgradeneeded = () => r.result.createObjectStore("h"); r.onsuccess = () => ok(r.result); r.onerror = () => erro(r.error); });
+async function lkGuardaDir(h){ try { const db = await lkDB(); db.transaction("h", "readwrite").objectStore("h").put(h, "dir"); } catch(e) {} }
+async function lkLeDir(){ try { const db = await lkDB(); return await new Promise(ok => { const q = db.transaction("h").objectStore("h").get("dir"); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); }); } catch(e) { return null; } }
+const lkTemAPI = () => "showDirectoryPicker" in window;
+async function lkEscolherPasta(){
+  if(!lkTemAPI()){ alert("Escolher pasta só funciona no Chrome ou no Edge do computador."); return; }
+  try { const h = await window.showDirectoryPicker({id: "rl-links", mode: "readwrite"}); LK.dir = h; LK.nomeDir = h.name; await lkGuardaDir(h); await lkCarregarPasta(); }
+  catch(e) { if(e.name !== "AbortError") alert("Não consegui abrir a pasta: " + e.message); }
+}
+async function lkReabrir(){ const h = await lkLeDir(); if(!h) return lkEscolherPasta();
+  try { if(await h.requestPermission({mode: "readwrite"}) === "granted"){ LK.dir = h; LK.nomeDir = h.name; await lkCarregarPasta(); } } catch(e) { lkEscolherPasta(); } }
+async function lkCarregarPasta(){
+  const links = []; let cfg = null;
+  for await (const [nomeArq, h] of LK.dir.entries()){
+    if(h.kind !== "file" || !/\.json$/i.test(nomeArq)) continue;
+    try { const d = JSON.parse(await (await h.getFile()).text());
+      if(d.formato === "rl-links-config") cfg = d; else if(d.formato === "rl-link" && d.disc) links.push(d); } catch(e) {}
+  }
+  LK.cfg = cfg && cfg.padrao ? cfg : lkCfgPadrao(); LK.links = links.sort((a,b) => a.nome.localeCompare(b.nome));
+  LK.sel = LK.links[0] ? LK.links[0].id : null; LK.marc.clear(); LK.hist = []; LK.msg = `Pasta "${LK.nomeDir}" aberta: ${plural(links.length, "link")}.`;
+  if(!cfg) await lkSalvarCfg(); tLinks();
+}
+const lkArqNome = l => `RL Link - ${l.nome.replace(/[\\/:*?"<>|]/g, "-").slice(0, 90)} - ${l.id}.json`;
+async function lkGravar(nomeArq, obj){ if(!LK.dir) return; const h = await LK.dir.getFileHandle(nomeArq, {create: true}); const w = await h.createWritable(); await w.write(JSON.stringify(obj, null, 1)); await w.close(); }
+async function lkSalvarCfg(){ try { await lkGravar("RL Links - configuracoes.json", {...LK.cfg, formato: "rl-links-config"}); } catch(e) { alert("Não consegui salvar as configurações: " + e.message); } }
+async function lkSalvarLink(l, nomeAntigo){
+  l.atualizado = new Date().toISOString(); if(!LK.dir) return;
+  try { await lkGravar(lkArqNome(l), {...l, formato: "rl-link"}); if(nomeAntigo && nomeAntigo !== lkArqNome(l)) try { await LK.dir.removeEntry(nomeAntigo); } catch(e) {} }
+  catch(e) { alert("Não consegui salvar na pasta: " + e.message); }
+}
+async function lkApagarArq(l){ if(LK.dir) try { await LK.dir.removeEntry(lkArqNome(l)); } catch(e) {} }
+function lkGuardaHist(l, oque){ LK.hist.push({id: l.id, oque, antes: JSON.stringify(l)}); if(LK.hist.length > 30) LK.hist.shift(); }
+async function lkDesfazer(){ const h = LK.hist.pop(); if(!h) return; const i = LK.links.findIndex(x => x.id === h.id); if(i < 0) return;
+  LK.links[i] = JSON.parse(h.antes); LK.sel = h.id; await lkSalvarLink(LK.links[i]); LK.msg = "Desfeito: " + h.oque + "."; tLinks(); }
+
+// ---------------- dados de exemplo (só na simulação, sem pasta)
+function lkExemplo(){
+  const mk = (v, marcas, revs) => { const l = lkNovoLink(v); l.criado = "2026-11-18";
+    l.disc.forEach(d => { const m = marcas[d.nome]; if(m){ d.est = m[0]; d.ass = !!m[1]; } else d.est = "na"; }); l.revisoes = revs; return l; };
+  return [
+   mk({nome: "Drogaria Central", endereco: "Av. das Palmeiras, 1200", area: "221,21 m²", orgao: "Obra privada", prioridade: "Alta", recebido: "2026-11-18", entregue: "2026-12-05", url: "https://empresa.sharepoint.com/sites/Projetos/DrogariaCentral/Entrega"},
+     {"ART":["cc",1],"Projeto de arquitetura":["rev"],"Projeto de acessibilidade":["rev"],"Estrutura de concreto":["cc",1],"Estrutura metálica":[""],"Projeto hidráulico":["cc",1],"Projeto sanitário":["cc",1],
+      "Projeto de águas pluviais":["cc"],"Projeto de incêndio":["cc",1],"Projeto de alimentadores":["cc"],"Projeto elétrico de baixa tensão":["cc",1],"Projeto de lógica":["cc"],"Projeto fotovoltaico":["dev"],
+      "Projeto de iluminação externa":["cc"],"Projeto de climatização":["cc"],"Compatibilização":["rev"],"Aprovações":[""]},
+     [{id: "r1", nome: "Revisão 01", data: "2026-12-09", anot: "Ajustes pedidos pelo cliente após a entrega de 05/12.",
+       itens: [{nome: "Projeto de arquitetura", nota: "Mudança do layout da área de atendimento."}, {nome: "Projeto de acessibilidade", nota: "Reflexo da mudança de layout."}, {nome: "Compatibilização", nota: ""}]}]),
+   mk({nome: "Hospital Norte – executivo", endereco: "Rua Projetada A, s/n", area: "8.400,00 m²", orgao: "Secretaria de Saúde", prioridade: "Média", recebido: "2026-10-02", entregue: "", url: "https://empresa.sharepoint.com/sites/Projetos/HospitalNorte/Executivo"},
+     {"ART":["cc",1],"Levantamento topográfico":["cc",1],"Sondagem / geotécnico":["cc",1],"Projeto de arquitetura":["cc",1],"Projeto de acessibilidade":["cc"],"Estrutura de concreto":["dev"],"Projeto de fundações":["dev"],
+      "Projeto hidráulico":["dev"],"Projeto sanitário":["dev"],"Projeto de águas pluviais":["dev"],"Projeto de incêndio":["dev"],"Projeto de gases medicinais":["dev"],"Projeto de gás GLP":["dev"],
+      "Projeto de alimentadores":["dev"],"Projeto elétrico de baixa tensão":["dev"],"Projeto de lógica":["dev"],"Projeto de SPDA":["dev"],"Projeto de subestação":["dev"],"Projeto de climatização":["dev"],
+      "Compatibilização":["dev"],"Especificações":["dev"],"Volume orçamentário":["dev"],"Aprovações":[""]}, [])];
+}
+// ---------------- tela
+async function tLinks(){
+  if(LK.cfg) lkAplicaCores();
+  if(!LK.cfg){ LK.cfg = lkCfgPadrao();
+    if(!LK.dir && lkTemAPI() && await lkLeDir()) LK.msg = "Há uma pasta usada antes: em ⚙ Configurações › Local de salvamento, clique em 📂 Reabrir a última pasta.";
+    if(!LK.links.length && window.RETRATO_DEMO){ LK.links = lkExemplo(); LK.sel = LK.links[0].id; } lkAplicaCores(); }
+  C().innerHTML = `<div class="lkw">
+   <div class="lkabas">${[["links","🔗 Links"],["dash","📊 Dashboard dos links"],["config","⚙ Configurações"]].map(([k,t]) => `<button data-lka="${k}" class="${LK.aba === k ? "on" : ""}">${t}</button>`).join("")}
+    <span style="flex:1"></span><span class="lkst ${LK.dir ? "ok" : ""}" data-irpasta="1" title="Local de salvamento">${LK.dir ? `💾 ${esc(LK.nomeDir)}` : "⚠ Sem pasta: não está salvando"}</span></div>
+   ${LK.msg ? `<div class="info" style="margin:-4px 2px 8px">${esc(LK.msg)}</div>` : ""}
+   ${LK.aba === "links" ? lkTelaLinks() : LK.aba === "dash" ? lkTelaDash() : lkTelaConfig()}</div>${LK.form ? lkFormHtml() : ""}`;
+  lkLigar();
+}
+const lkLegenda = () => `<div class="lkleg">${Object.values(LK_EST).map(e => `<span><i style="background:${e.bg};color:${e.fg}">${e.s}</i>${e.t}</span>`).join("")}</div>`;
+function lkResumo(l){ const n = {na:0, dev:0, rev:0, cc:0, "":0}; l.disc.forEach(d => n[d.est || ""]++); return {...n, ass: l.disc.filter(d => d.ass).length, total: l.disc.length}; }
+function lkTelaLinks(){
+  const l = lkLink(), q = LK.busca.toLowerCase(), lista = LK.links.filter(x => !q || (x.nome + " " + x.orgao).toLowerCase().includes(q));
+  const esq = `<aside class="lklista card"><div class="lkgrade g2">
+      <button class="btn p" data-lk="novoLink">＋ Novo</button><button class="btn" data-lk="copLink" ${l ? "" : "disabled"}>⧉ Copiar</button>
+      <button class="btn" data-lk="editLink" ${l ? "" : "disabled"}>✎ Editar</button><button class="btn" data-lk="delLink" ${l || LK.marc.size ? "" : "disabled"}>🗑 Excluir${LK.marc.size ? ` (${LK.marc.size})` : ""}</button></div>
+     <input id="lkBusca" placeholder="🔎 Procurar link" value="${esc(LK.busca)}">
+     ${lista.map(x => { const r = lkResumo(x), pct = r.total - r.na ? Math.round(r.cc / (r.total - r.na) * 100) : 0;
+       return `<div class="lkit ${x.id === LK.sel ? "on" : ""}" data-sel="${x.id}"><input type="checkbox" data-mk="${x.id}" ${LK.marc.has(x.id) ? "checked" : ""} title="Marcar para excluir">
+        <div><b>${esc(x.nome)}</b><span class="info">${esc(x.orgao || "—")} · prioridade ${esc(x.prioridade).toLowerCase()}</span>
+        <div class="lkmini" title="${r.cc} CC · ${r.rev} REV · ${r.dev} DEV"><i style="width:${r.cc/r.total*100}%;background:${LK_EST.cc.bg}"></i><i style="width:${r.rev/r.total*100}%;background:${LK_EST.rev.bg}"></i><i style="width:${r.dev/r.total*100}%;background:${LK_EST.dev.bg}"></i></div>
+        <span class="info">${pct}% concluído · ${plural(x.revisoes.length, "revisão", "revisões")}</span></div></div>`; }).join("") || `<div class="vazio">Nenhum link.</div>`}</aside>`;
+  if(!l) return `<div class="lkgrid">${esq}<section class="card"><div class="vazio">Crie um link com <b>＋ Novo</b>.</div></section></div>`;
+  const r = lkResumo(l), F = LK.filtro;
+  const vis = l.disc.map((d, i) => [d, i]).filter(([d]) => F === null || (F === "ass" ? d.ass : (d.est || "") === F)), meio = Math.ceil(vis.length / 2);
+  const chip = (k, n, rot) => `<button data-flt="${k}" class="${F === k ? "on" : ""}" title="${F === k ? "Mostrar todas" : "Mostrar só estas"}"><b>${n}</b> ${rot}</button>`;
+  const nomeF = {cc:"concluídas (CC)", rev:"em revisão (REV)", dev:"em desenvolvimento (DEV)", na:"que não têm (✖)", "":"sem marcação", ass:"assinadas"};
+  const linha = (d, i) => `<div class="lkd ${d.est ? "e-" + d.est : ""}"><span class="nm">${esc(d.nome)}</span><div class="seg">${LK_SIT.map(k => [k, LK_EST[k]]).map(([k, e]) =>
+      `<button data-est="${k}" data-i="${i}" class="${d.est === k ? "on" : ""}" style="${d.est === k ? `background:${e.bg};color:${e.fg};border-color:#22303A` : ""}" title="${e.t}">${e.s}</button>`).join("")}
+      <button data-ass="${i}" class="as ${d.ass ? "on" : ""}" style="${d.ass ? `background:${LK_EST.ass.bg};color:${LK_EST.ass.fg};border-color:#22303A` : ""}" title="Assinado">ASS</button></div></div>`;
+  return `<div class="lkgrid">${esq}<section class="card" style="min-width:0">
+    <div class="lkcabf"><h2>${esc(l.nome)}</h2>
+     <div class="lkcampos"><div><span>Endereço</span>${esc(l.endereco || "—")}</div><div><span>Área</span>${esc(l.area || "—")}</div><div><span>Órgão</span>${esc(l.orgao || "—")}</div>
+      <div><span>Prioridade</span>${esc(l.prioridade)}</div><div><span>Recebido</span>${lkDt(l.recebido)}</div><div><span>Entregue</span>${lkDt(l.entregue)}</div>
+      <div class="w"><span>Link</span>${l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.url)} ↗</a>` : "—"}</div></div></div>
+    <div class="lkgrade g5"><button class="btn" data-lk="editLink">✎ Dados do link</button><button class="btn" data-lk="discLink">☰ Disciplinas</button>
+     <button class="btn p" data-lk="novaRev">＋ Nova revisão</button><button class="btn" data-lk="rel">📄 Relatório</button><button class="btn" data-lk="desf" ${LK.hist.length ? "" : "disabled"}>↶ Desfazer</button></div>
+    <div class="lkres">${chip("cc", r.cc, "CC")}${chip("rev", r.rev, "REV")}${chip("dev", r.dev, "DEV")}${chip("na", r.na, "não têm")}${chip("", r[""], "sem marcação")}${chip("ass", r.ass, "assinadas")}${F !== null ? `<button data-flt="todas" class="lktodas">✕ Mostrar todas (${r.total})</button>` : ""}</div>
+    ${lkLegenda()}
+    <div class="info" style="margin:2px 0 6px">${F !== null ? `<b>Filtro: só as ${nomeF[F]} (${vis.length} de ${r.total}).</b> Clique de novo no número para mostrar todas.` : "Toque no botão para marcar. Tocar de novo no botão marcado limpa a marcação. Clique nos números acima para filtrar a lista."}</div>
+    ${vis.length ? `<div class="lkcols"><div>${vis.slice(0, meio).map(([d, i]) => linha(d, i)).join("")}</div><div>${vis.slice(meio).map(([d, i]) => linha(d, i)).join("")}</div></div>` : `<div class="vazio">Nenhuma disciplina ${nomeF[F]} neste link.</div>`}
+    <h3 class="lkh3">Revisões do link</h3>
+    ${l.revisoes.slice().reverse().map(rv => `<div class="lkrev"><div class="lkrevc"><b>${esc(rv.nome)}</b><span class="info">${lkDt(rv.data)} · ${plural(rv.itens.length, "disciplina revisada", "disciplinas revisadas")}</span><span style="flex:1"></span>
+       <div class="lkgrade g2" style="width:210px;margin:0"><button class="btn" data-erev="${rv.id}">✎ Editar</button><button class="btn" data-drev="${rv.id}">🗑 Excluir</button></div></div>
+       ${rv.anot ? `<div class="lkanotv">${esc(rv.anot)}</div>` : ""}<ul>${rv.itens.map(it => `<li><b>${esc(it.nome)}</b>${it.nota ? " — " + esc(it.nota) : ""}</li>`).join("")}</ul></div>`).join("") || `<div class="vazio">Nenhuma revisão. Quando o link for revisado, clique em <b>＋ Nova revisão</b> e marque as disciplinas.</div>`}
+   </section></div>`;
+}
+function lkTelaDash(){
+  const tot = {na:0, dev:0, rev:0, cc:0, "":0, ass:0}, porDisc = {};
+  LK.links.forEach(l => { const r = lkResumo(l); ["na","dev","rev","cc","","ass"].forEach(k => tot[k] += r[k]); l.revisoes.forEach(rv => rv.itens.forEach(it => porDisc[it.nome] = (porDisc[it.nome]||0) + 1)); });
+  const nRev = LK.links.reduce((t, l) => t + l.revisoes.length, 0), L = Object.entries(porDisc).sort((a,b) => b[1]-a[1]).slice(0, 12), mx = Math.max(1, ...L.map(x => x[1]));
+  return `<div class="kpis" style="margin-bottom:10px"><div class="kpi"><b>${LK.links.length}</b><span>links</span></div><div class="kpi"><b>${tot.cc}</b><span>disciplinas em CC</span></div>
+     <div class="kpi"><b>${tot.rev}</b><span>em revisão</span></div><div class="kpi"><b>${tot.dev}</b><span>em desenvolvimento</span></div><div class="kpi"><b>${tot.ass}</b><span>assinadas</span></div><div class="kpi"><b>${nRev}</b><span>revisões registradas</span></div></div>
+   <div class="dgrid"><div class="ind t3"><h4>Situação por link</h4>${lkLegenda()}
+     ${LK.links.map(l => { const r = lkResumo(l), seg = [["cc",LK_EST.cc.bg],["rev",LK_EST.rev.bg],["dev",LK_EST.dev.bg],["na",LK_EST.na.bg],["","#E3E8EC"]];
+       return `<div class="lkbarra" data-ir="${l.id}"><span title="${esc(l.nome)}">${esc(l.nome)}</span><div>${seg.map(([k,c]) => r[k] ? `<i style="width:${r[k]/r.total*100}%;background:${c}" title="${r[k]} ${k ? LK_EST[k].t : "sem marcação"}"></i>` : "").join("")}</div><span>${r.cc}/${r.total - r.na} CC</span></div>`; }).join("") || `<div class="info">Sem links.</div>`}</div>
+    <div class="ind t2"><h4>Disciplinas mais revisadas</h4>${L.map(([n,v]) => `<div class="bh"><span title="${esc(n)}">${esc(n)}</span><div class="tr"><i style="width:${v/mx*100}%;background:#6C8EAD;border:1px solid #22303A"></i></div><span>${v}</span></div>`).join("") || `<div class="info">Nenhuma revisão registrada.</div>`}</div>
+    <div class="ind t2"><h4>Links</h4><div class="tab"><table><thead><tr><th>Link</th><th>Prioridade</th><th>Recebido</th><th>Entregue</th><th>CC</th><th>ASS</th><th>Revisões</th></tr></thead><tbody>
+     ${LK.links.map(l => { const r = lkResumo(l); return `<tr class="l" data-ir="${l.id}"><td>${esc(l.nome)}</td><td>${esc(l.prioridade)}</td><td>${lkDt(l.recebido)}</td><td>${lkDt(l.entregue)}</td><td>${r.cc}/${r.total - r.na}</td><td>${r.ass}</td><td>${l.revisoes.length}${l.revisoes.length ? ` <span class="info">(última ${lkDt(l.revisoes[l.revisoes.length-1].data)})</span>` : ""}</td></tr>`; }).join("")}</tbody></table></div></div></div>`;
+}
+function lkTelaConfig(){
+  const subs = [["pasta","💾 Local de salvamento"],["padrao","📚 Lista padrão de disciplinas"],["cores","🎨 Cores"]];
+  return `<div class="lkcfg"><nav>${subs.map(([k,t]) => `<button data-sub="${k}" class="${LK.sub === k ? "on" : ""}">${t}</button>`).join("")}</nav>
+   <div>${LK.sub === "pasta" ? lkTelaPasta() : LK.sub === "cores" ? lkTelaCores() : lkTelaPadrao()}</div></div>`;
+}
+function lkTelaPasta(){
+  return `<div class="card" style="max-width:820px"><h3 style="margin:0 0 4px">Local de salvamento</h3>
+   <div class="info">Pasta do computador onde ficam os dados do RL Links: um arquivo por link e um arquivo com as configurações (lista padrão e cores). Fica separado do RL Demandas e do GitHub, e nada vai para a internet. Grava sozinho a cada clique.</div>
+   <div class="lkpasta ${LK.dir ? "ok" : ""}" style="margin-top:10px">${LK.dir ? `💾 Salvando em: <b>${esc(LK.nomeDir)}</b>` : `⚠ <b>Nenhuma pasta escolhida:</b> o que você fizer fica só nesta aba e some ao fechar.`}</div>
+   ${lkTemAPI() ? `<div class="lkgrade g2" style="max-width:520px"><button class="btn ${LK.dir ? "" : "p"}" id="lkEsc">📁 Escolher pasta</button><button class="btn" id="lkRe">📂 Reabrir a última pasta</button></div>
+     <div class="info">Ao escolher uma pasta que já tem links salvos, eles são carregados. O navegador pede permissão para editar a pasta: clique em <b>Permitir</b>. Para cópia de segurança, copie a pasta para um pendrive ou HD.</div>`
+   : `<div class="info" style="margin-top:8px">Para salvar numa pasta, use o Chrome ou o Edge do computador.</div>`}</div>`;
+}
+function lkTelaCores(){
+  const atual = Object.fromEntries(Object.keys(LK_EST).map(k => [k, LK_EST[k].bg]));
+  const nomeAtual = Object.entries(LK_PALETAS).find(([, p]) => Object.keys(p).every(k => p[k].toUpperCase() === atual[k]));
+  const amostra = (k, on) => `<button class="${on ? "on" : ""}" style="${on ? `background:${LK_EST[k].bg};color:${LK_EST[k].fg};border-color:#22303A` : ""}">${LK_EST[k].s}</button>`;
+  return `<div class="card" style="max-width:820px"><h3 style="margin:0 0 4px">Cores das marcações</h3>
+   <div class="info">Valem para a tela, o dashboard, o PDF e o Excel. A cor do texto (branco ou escuro) se ajusta sozinha para ficar legível.</div>
+   <h4 style="margin:12px 0 4px;font-size:13px">Paletas prontas</h4>
+   <div class="lkgrade g5">${Object.entries(LK_PALETAS).map(([n, p]) => `<button class="btn lkpal ${nomeAtual && nomeAtual[0] === n ? "on" : ""}" data-pal="${esc(n)}"><span class="lkpalc">${Object.keys(LK_EST).map(k => `<i style="background:${p[k]}"></i>`).join("")}</span>${esc(n)}</button>`).join("")}</div>
+   <h4 style="margin:12px 0 4px;font-size:13px">Cor de cada marcação</h4>
+   <div class="lkcorl">${Object.entries(LK_EST).map(([k, e]) => `<div><span class="lkcorb" style="background:${e.bg};color:${e.fg}">${e.s}</span><span style="flex:1">${e.t}</span>
+     <input type="color" data-cor="${k}" value="${e.bg.toLowerCase()}"><input class="lkhex" data-hex="${k}" value="${e.bg}" maxlength="7"></div>`).join("")}</div>
+   <h4 style="margin:12px 0 4px;font-size:13px">Prévia</h4>
+   <div class="lkd" style="max-width:520px"><span class="nm">Projeto hidráulico</span><div class="seg">${amostra("na")}${amostra("dev")}${amostra("rev")}${amostra("cc", true)}<button class="as on" style="background:${LK_EST.ass.bg};color:${LK_EST.ass.fg};border-color:#22303A">ASS</button></div></div>
+   <div class="lkd" style="max-width:520px"><span class="nm">Projeto de arquitetura</span><div class="seg">${amostra("na")}${amostra("dev")}${amostra("rev", true)}${amostra("cc")}<button class="as">ASS</button></div></div>
+   <div class="lkd" style="max-width:520px"><span class="nm">Projeto fotovoltaico</span><div class="seg">${amostra("na")}${amostra("dev", true)}${amostra("rev")}${amostra("cc")}<button class="as">ASS</button></div></div>
+   <div class="lkd" style="max-width:520px"><span class="nm">Projeto de irrigação</span><div class="seg">${amostra("na", true)}${amostra("dev")}${amostra("rev")}${amostra("cc")}<button class="as">ASS</button></div></div>
+   <div class="lkgrade g2" style="max-width:520px;margin-top:12px"><button class="btn" data-lk="corPad">↺ Voltar ao padrão</button><button class="btn" data-lk="corCop">📋 Copiar códigos das cores</button></div></div>`;
+}
+async function lkMudaCores(c){ LK.cfg.cores = {...(LK.cfg.cores || LK_PALETAS["Folha (padrão)"]), ...c}; lkAplicaCores(); await lkSalvarCfg(); tLinks(); }
+function lkTelaPadrao(){
+  return `<div class="card" style="max-width:760px"><h3 style="margin:0 0 4px">Lista padrão de disciplinas (${LK.cfg.padrao.length})</h3>
+   <div class="info">É a lista usada quando você cria um link novo. Mudar aqui não altera os links que já existem (para esses, use ☰ Disciplinas do link).</div>
+   ${lkGerLista("pd", LK.cfg.padrao)}</div>`;
+}
+function lkGerLista(pref, nomes){   // gerenciamento de uma lista de disciplinas: adicionar, copiar, colar, renomear, mover, excluir vários
+  return `<div class="lkgrade g4" style="margin-top:8px"><button class="btn p" data-gl="add">＋ Adicionar</button><button class="btn" data-gl="ren">✎ Renomear</button>
+     <button class="btn" data-gl="cop">📋 Copiar</button><button class="btn" data-gl="col" ${LK.clipD && LK.clipD.length ? "" : "disabled"}>📥 Colar${LK.clipD && LK.clipD.length ? ` (${LK.clipD.length})` : ""}</button>
+     <button class="btn" data-gl="sob">↑ Subir</button><button class="btn" data-gl="des">↓ Descer</button><button class="btn" data-gl="tod">☑ Marcar todas</button><button class="btn" data-gl="del">🗑 Excluir</button></div>
+   <div class="lkaddl" style="display:none"><input id="lkNovaD" placeholder="Nome da disciplina por extenso"><button class="btn p" data-gl="addok">Adicionar</button></div>
+   <div class="lkgl" data-pref="${pref}">${nomes.map((n, i) => `<label><input type="checkbox" value="${i}"><span>${esc(n)}</span></label>`).join("")}</div>`;
+}
+function lkFormHtml(){ const f = LK.form, v = f.v, l = lkLink();
+  const campo = (k, rot, tipo = "text") => `<label class="lkf"><span>${rot}</span>${tipo === "area" ? `<textarea data-f="${k}" rows="3">${esc(v[k]||"")}</textarea>` : `<input type="${tipo}" data-f="${k}" value="${esc(v[k]||"")}">`}</label>`;
+  let corpo = "", tit = "", bts = `<button class="btn" data-fm="x">Cancelar</button><button class="btn p" data-fm="ok">Salvar</button>`;
+  if(f.tipo === "link"){ tit = f.modo === "novo" ? "Novo link" : f.modo === "copia" ? "Copiar link (fazer igual)" : "Dados do link";
+    corpo = `${campo("nome","Nome")}${campo("endereco","Endereço")}<div class="lk2">${campo("area","Área")}${campo("orgao","Órgão")}</div>
+     <label class="lkf"><span>Prioridade</span><div class="lkgrade g3" style="margin:0">${LK_PRI.map(p => `<button type="button" class="btn ${v.prioridade === p ? "p" : ""}" data-pri="${p}">${p}</button>`).join("")}</div></label>
+     <div class="lk2">${campo("recebido","Recebido","date")}${campo("entregue","Entregue","date")}</div>${campo("url","Endereço do link (SharePoint)","url")}
+     ${f.modo === "copia" ? `<label class="lkchk"><input type="checkbox" data-f="copMarc" ${v.copMarc ? "checked" : ""}> Copiar também as marcações (✖, DEV, REV, CC e ASS)</label><div class="info">As revisões não são copiadas. A lista de disciplinas vem igual à do link "${esc(l.nome)}".</div>` : ""}
+     ${f.modo === "novo" ? `<div class="info">O link começa com a lista padrão de disciplinas (${LK.cfg.padrao.length}).</div>` : ""}`; }
+  if(f.tipo === "rev"){ tit = f.novo ? "Nova revisão" : "Editar revisão";
+    corpo = `<div class="lk2">${campo("nome","Nome da revisão")}${campo("data","Data","date")}</div>${campo("anot","Anotação geral da revisão (opcional)","area")}
+     <div class="lkf"><span>Disciplinas que sofreram revisão</span><div class="lkrevl">${l.disc.filter(d => d.est !== "na" || v.itens[d.nome] !== undefined).map(d => { const on = v.itens[d.nome] !== undefined;
+       return `<div class="${on ? "on" : ""}"><label><input type="checkbox" data-ri="${esc(d.nome)}" ${on ? "checked" : ""}> ${esc(d.nome)}</label>${on ? `<input data-rn="${esc(d.nome)}" value="${esc(v.itens[d.nome])}" placeholder="Nota / justificativa (opcional)">` : ""}</div>`; }).join("")}</div></div>
+     <label class="lkchk"><input type="checkbox" data-f="porRev" ${v.porRev ? "checked" : ""}> Passar as disciplinas marcadas para REV e tirar o ASS delas</label>`; }
+  if(f.tipo === "disc"){ tit = "Disciplinas do link"; bts = `<button class="btn p" data-fm="x">Fechar</button>`;
+    corpo = `<div class="info">Vale só para "${esc(l.nome)}". Excluir uma disciplina apaga a marcação dela.</div>${lkGerLista("ld", l.disc.map(d => d.nome))}
+     <button class="btn" data-gl="dopad" style="margin-top:8px;width:100%">＋ Incluir as que faltam da lista padrão</button>`; }
+  if(f.tipo === "rel"){ tit = "Relatório do link"; bts = `<button class="btn" data-fm="x">Fechar</button><button class="btn" data-fm="xls">⬇ Excel</button><button class="btn p" data-fm="pdf">🖨 PDF</button>`;
+    corpo = `<label class="lkchk"><input type="checkbox" data-f="soMarc" ${v.soMarc ? "checked" : ""}> Mostrar só as disciplinas marcadas (esconde as sem marcação)</label>
+     <label class="lkchk"><input type="checkbox" data-f="comRev" ${v.comRev ? "checked" : ""}> Incluir as revisões</label>
+     <label class="lkchk"><input type="checkbox" data-f="comNota" ${v.comNota ? "checked" : ""}> Com notas e justificativas das revisões</label>
+     ${campo("emissor","Emitido por")}<div class="info">O PDF e o Excel saem iguais: logo, cabeçalho, legenda, ficha das disciplinas e revisões.</div>`; }
+  return `<div id="lkOv" class="lkov"><div class="lkmodal"><h3 style="margin:0 0 8px">${tit}</h3>${corpo}<div class="lkgrade g${bts.split("<button").length - 1}" style="margin-top:12px">${bts}</div></div></div>`;
+}
+function lkLigar(){
+  const el = C(), $q = s => el.querySelector(s), l = lkLink(), re = () => tLinks();
+  if($q("#lkEsc")) $q("#lkEsc").onclick = lkEscolherPasta; if($q("#lkRe")) $q("#lkRe").onclick = lkReabrir;
+  el.querySelectorAll("[data-lka]").forEach(b => b.onclick = () => { LK.aba = b.dataset.lka; LK.msg = ""; re(); });
+  el.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => { LK.sub = b.dataset.sub; LK.msg = ""; re(); });
+  el.querySelectorAll("[data-irpasta]").forEach(b => b.onclick = () => { LK.aba = "config"; LK.sub = "pasta"; LK.msg = ""; re(); });
+  el.querySelectorAll("[data-sel]").forEach(b => b.onclick = e => { if(e.target.matches("input")) return; LK.sel = b.dataset.sel; LK.msg = ""; re(); });
+  el.querySelectorAll("[data-mk]").forEach(c => c.onclick = e => { e.stopPropagation(); c.checked ? LK.marc.add(c.dataset.mk) : LK.marc.delete(c.dataset.mk); re(); });
+  el.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => { LK.sel = b.dataset.ir; LK.aba = "links"; re(); });
+  if($q("#lkBusca")) $q("#lkBusca").oninput = e => { LK.busca = e.target.value; const p = e.target.selectionStart; re(); const n = C().querySelector("#lkBusca"); n.focus(); n.setSelectionRange(p, p); };
+  el.querySelectorAll("[data-lk]").forEach(b => b.onclick = () => lkAcao(b.dataset.lk));
+  el.querySelectorAll("[data-flt]").forEach(b => b.onclick = () => { const k = b.dataset.flt; LK.filtro = (k === "todas" || LK.filtro === k) ? null : k; re(); });
+  el.querySelectorAll("[data-est]").forEach(b => b.onclick = async () => { const d = l.disc[+b.dataset.i], k = b.dataset.est;
+    lkGuardaHist(l, `marcação de ${d.nome}`); d.est = d.est === k ? "" : k; if(k === "na" && d.est === "na") d.ass = false; await lkSalvarLink(l); LK.msg = ""; re(); });
+  el.querySelectorAll("[data-ass]").forEach(b => b.onclick = async () => { const d = l.disc[+b.dataset.ass]; if(d.est === "na") return alert("Esta disciplina está marcada como ✖ Não tem.");
+    lkGuardaHist(l, `assinatura de ${d.nome}`); d.ass = !d.ass; await lkSalvarLink(l); LK.msg = ""; re(); });
+  el.querySelectorAll("[data-erev]").forEach(b => b.onclick = () => { const rv = l.revisoes.find(x => x.id === b.dataset.erev);
+    LK.form = {tipo: "rev", id: rv.id, v: {nome: rv.nome, data: rv.data, anot: rv.anot, porRev: false, itens: Object.fromEntries(rv.itens.map(i => [i.nome, i.nota]))}}; re(); });
+  el.querySelectorAll("[data-drev]").forEach(b => b.onclick = async () => { const rv = l.revisoes.find(x => x.id === b.dataset.drev);
+    if(!confirm(`Excluir a ${rv.nome}? As marcações das disciplinas não mudam.`)) return; lkGuardaHist(l, `exclusão da ${rv.nome}`); l.revisoes = l.revisoes.filter(x => x !== rv); await lkSalvarLink(l); re(); });
+  lkLigarLista(el);
+  el.querySelectorAll("[data-pal]").forEach(b => b.onclick = () => lkMudaCores({...LK_PALETAS[b.dataset.pal]}));
+  el.querySelectorAll("[data-cor]").forEach(i => i.onchange = () => lkMudaCores({[i.dataset.cor]: i.value}));
+  el.querySelectorAll("[data-hex]").forEach(i => i.onchange = () => { let v = i.value.trim(); if(!v.startsWith("#")) v = "#" + v;
+    if(!/^#[0-9a-f]{6}$/i.test(v)) { alert("Use o código da cor com 6 dígitos, por exemplo #24527A."); return tLinks(); } lkMudaCores({[i.dataset.hex]: v}); });
+  const ov = document.getElementById("lkOv"); if(!ov) return;
+  ov.querySelectorAll("[data-f]").forEach(i => i.oninput = i.onchange = () => { LK.form.v[i.dataset.f] = i.type === "checkbox" ? i.checked : i.value; });
+  ov.querySelectorAll("[data-pri]").forEach(b => b.onclick = () => { LK.form.v.prioridade = b.dataset.pri; ov.querySelectorAll("[data-pri]").forEach(x => x.classList.toggle("p", x === b)); });
+  ov.querySelectorAll("[data-ri]").forEach(c => c.onchange = () => { const it = LK.form.v.itens; if(c.checked) it[c.dataset.ri] = ""; else delete it[c.dataset.ri]; re(); });
+  ov.querySelectorAll("[data-rn]").forEach(i => i.oninput = () => { LK.form.v.itens[i.dataset.rn] = i.value; });
+  ov.querySelectorAll("[data-fm]").forEach(b => b.onclick = async () => { const f = LK.form, v = f.v, k = b.dataset.fm;
+    if(k === "x"){ LK.form = null; return re(); }
+    if(k === "pdf" || k === "xls") return lkRelatorio(v, k);
+    if(f.tipo === "link"){ if(!v.nome || !v.nome.trim()) return alert("Dê um nome ao link.");
+      if(f.modo === "editar"){ lkGuardaHist(l, "dados do link"); const antigo = lkArqNome(l);
+        Object.assign(l, {nome: v.nome.trim(), endereco: (v.endereco||"").trim(), area: (v.area||"").trim(), orgao: (v.orgao||"").trim(), prioridade: v.prioridade, recebido: v.recebido||"", entregue: v.entregue||"", url: (v.url||"").trim()}); await lkSalvarLink(l, antigo); }
+      else { const base = f.modo === "copia" ? l.disc.map(d => v.copMarc ? {...d} : {nome: d.nome, est: "", ass: false}) : null, n = lkNovoLink(v, base);
+        LK.links.push(n); LK.links.sort((a,b) => a.nome.localeCompare(b.nome)); LK.sel = n.id; await lkSalvarLink(n); LK.msg = f.modo === "copia" ? `Link copiado de "${l.nome}".` : "Link criado."; } }
+    if(f.tipo === "rev"){ const nomes = Object.keys(v.itens); if(!nomes.length) return alert("Marque ao menos uma disciplina revisada.");
+      lkGuardaHist(l, f.novo ? "nova revisão" : "edição da revisão"); const itens = l.disc.filter(d => nomes.includes(d.nome)).map(d => ({nome: d.nome, nota: (v.itens[d.nome]||"").trim()}));
+      if(f.novo) l.revisoes.push({id: lkId(), nome: v.nome || "Revisão", data: v.data || lkHoje(), anot: (v.anot||"").trim(), itens});
+      else Object.assign(l.revisoes.find(x => x.id === f.id), {nome: v.nome, data: v.data, anot: (v.anot||"").trim(), itens});
+      if(v.porRev) l.disc.forEach(d => { if(nomes.includes(d.nome)){ d.est = "rev"; d.ass = false; } });
+      await lkSalvarLink(l); LK.msg = (f.novo ? "Revisão registrada" : "Revisão alterada") + ": " + plural(itens.length, "disciplina") + "."; }
+    LK.form = null; re(); });
+}
+function lkLigarLista(raiz){
+  const box = document.querySelector("#lkOv .lkgl") || raiz.querySelector(".lkgl"); if(!box) return;
+  const pai = box.parentElement, pref = box.dataset.pref, l = lkLink();
+  const nomes = () => pref === "pd" ? LK.cfg.padrao : l.disc.map(d => d.nome);
+  const marcadas = () => [...box.querySelectorAll("input:checked")].map(c => +c.value);
+  const salvar = async (oque) => { if(pref === "pd") await lkSalvarCfg(); else await lkSalvarLink(l); LK.msg = oque; tLinks(); };
+  const existe = n => nomes().some(x => x.toLowerCase() === n.toLowerCase());
+  const inserir = async lista => { const novos = lista.filter(n => n && !existe(n)); if(!novos.length) return alert("Essas disciplinas já estão na lista.");
+    if(pref === "pd") LK.cfg.padrao.push(...novos); else { lkGuardaHist(l, "inclusão de disciplinas"); l.disc.push(...novos.map(n => ({nome: n, est: "", ass: false}))); }
+    await salvar(plural(novos.length, "disciplina incluída", "disciplinas incluídas") + "."); };
+  pai.querySelectorAll("[data-gl]").forEach(b => b.onclick = async () => { const a = b.dataset.gl, m = marcadas();
+    if(a === "add"){ pai.querySelector(".lkaddl").style.display = "flex"; pai.querySelector("#lkNovaD").focus(); return; }
+    if(a === "addok"){ const n = pai.querySelector("#lkNovaD").value.trim(); if(n) await inserir([n]); return; }
+    if(a === "tod"){ const todas = m.length < box.querySelectorAll("input").length; box.querySelectorAll("input").forEach(c => c.checked = todas); return; }
+    if(a === "cop"){ if(!m.length) return alert("Marque as disciplinas para copiar."); LK.clipD = m.map(i => nomes()[i]); LK.msg = plural(m.length, "disciplina copiada", "disciplinas copiadas") + ". Abra outra lista e clique em 📥 Colar."; return tLinks(); }
+    if(a === "col") return inserir(LK.clipD || []);
+    if(a === "dopad") return inserir(LK.cfg.padrao);
+    if(a === "ren"){ if(m.length !== 1) return alert("Marque uma disciplina para renomear."); const ant = nomes()[m[0]], n = (prompt("Novo nome por extenso:", ant) || "").trim(); if(!n || n === ant) return;
+      if(pref === "pd") LK.cfg.padrao[m[0]] = n; else { lkGuardaHist(l, "renomear disciplina"); l.disc[m[0]].nome = n; l.revisoes.forEach(r => r.itens.forEach(i => { if(i.nome === ant) i.nome = n; })); }
+      return salvar("Disciplina renomeada."); }
+    if(a === "sob" || a === "des"){ if(!m.length) return alert("Marque as disciplinas para mover."); const arr = pref === "pd" ? LK.cfg.padrao : l.disc, d = a === "sob" ? -1 : 1;
+      if(pref !== "pd") lkGuardaHist(l, "ordem das disciplinas");
+      const ord = d < 0 ? m : [...m].reverse(), novas = [];
+      ord.forEach(i => { const j = i + d; if(j < 0 || j >= arr.length || (novas.includes(j))) { novas.push(i); return; } [arr[i], arr[j]] = [arr[j], arr[i]]; novas.push(j); });
+      await salvar("Ordem alterada."); const b2 = document.querySelector("#lkOv .lkgl") || C().querySelector(".lkgl"); novas.forEach(i => { const c = b2.querySelector(`input[value="${i}"]`); if(c) c.checked = true; }); return; }
+    if(a === "del"){ if(!m.length) return alert("Marque as disciplinas para excluir.");
+      const comMarca = pref === "pd" ? 0 : m.filter(i => l.disc[i].est || l.disc[i].ass).length;
+      if(!confirm(`Excluir ${plural(m.length, "disciplina")}${comMarca ? ` (${comMarca} com marcação)` : ""}?` + (m.length > 10 ? "\n\nSão mais de 10 itens: confirme com atenção." : ""))) return;
+      if(m.length > 10 && !confirm(`Confirma mesmo a exclusão de ${m.length} disciplinas?`)) return;
+      if(pref === "pd") LK.cfg.padrao = LK.cfg.padrao.filter((_, i) => !m.includes(i)); else { lkGuardaHist(l, "exclusão de disciplinas"); l.disc = l.disc.filter((_, i) => !m.includes(i)); }
+      return salvar(plural(m.length, "disciplina excluída", "disciplinas excluídas") + "."); }
+  });
+}
+async function lkAcao(a){
+  const l = lkLink(), re = () => tLinks(), dados = x => ({nome: x.nome, endereco: x.endereco, area: x.area, orgao: x.orgao, prioridade: x.prioridade, recebido: x.recebido, entregue: x.entregue, url: x.url});
+  if(a === "novoLink") LK.form = {tipo: "link", modo: "novo", v: {prioridade: "Média", recebido: lkHoje()}};
+  if(a === "editLink") LK.form = {tipo: "link", modo: "editar", v: dados(l)};
+  if(a === "copLink") LK.form = {tipo: "link", modo: "copia", v: {...dados(l), nome: l.nome + " (cópia)", copMarc: true}};
+  if(a === "delLink"){ const alvo = LK.marc.size ? LK.links.filter(x => LK.marc.has(x.id)) : [l];
+    if(!confirm(alvo.length === 1 ? `Excluir o link "${alvo[0].nome}" com as marcações e revisões dele?` : `Excluir ${alvo.length} links com as marcações e revisões deles?`)) return;
+    if(alvo.length > 10 && !confirm(`São ${alvo.length} links. Confirma mesmo?`)) return;
+    for(const x of alvo) await lkApagarArq(x); LK.links = LK.links.filter(x => !alvo.includes(x)); LK.marc.clear(); LK.hist = LK.hist.filter(h => LK.links.some(x => x.id === h.id));
+    LK.sel = LK.links[0] ? LK.links[0].id : null; LK.msg = plural(alvo.length, "link excluído", "links excluídos") + "."; }
+  if(a === "discLink") LK.form = {tipo: "disc", v: {}};
+  if(a === "novaRev") LK.form = {tipo: "rev", novo: true, v: {nome: "Revisão " + String(l.revisoes.length + 1).padStart(2, "0"), data: lkHoje(), anot: "", porRev: true, itens: {}}};
+  if(a === "rel") LK.form = {tipo: "rel", v: {soMarc: true, comRev: true, comNota: true, emissor: (D.usuarios.find(u => /coorden/i.test(u.cargo||"")) || {}).nome || ""}};
+  if(a === "desf") return lkDesfazer();
+  if(a === "corPad"){ if(!confirm("Voltar às cores padrão?")) return; return lkMudaCores({...LK_PALETAS["Folha (padrão)"]}); }
+  if(a === "corCop"){ const t = Object.values(LK_EST).map(e => `${e.t}: ${e.bg}`).join("\n"); try { await navigator.clipboard.writeText(t); LK.msg = "Códigos das cores copiados."; } catch(e) { alert(t); } }
+  re();
+}
+// ---------------- relatório (PDF e Excel com o mesmo conteúdo e o mesmo arranjo)
+function lkDadosRel(v){
+  const l = lkLink(), disc = l.disc.filter(d => !v.soMarc || d.est || d.ass), meio = Math.ceil(disc.length / 2), r = lkResumo(l);
+  return {l, esq: disc.slice(0, meio), dir: disc.slice(meio), revs: v.comRev ? l.revisoes : [], comNota: v.comNota, emissao: dmy(new Date()), emissor: v.emissor || "",
+    resumo: `${r.cc} CC · ${r.rev} REV · ${r.dev} DEV · ${r.ass} assinadas`,
+    cab: [["Nome", l.nome], ["Endereço", l.endereco || "—"], ["Área", l.area || "—"], ["Órgão", l.orgao || "—"], ["Prioridade", l.prioridade], ["Recebido", lkDt(l.recebido)], ["Entregue", lkDt(l.entregue)]]};
+}
+const lkSit = d => d.est === "na" ? "X" : d.est ? LK_EST[d.est].s : "";
+function lkRelatorio(v, tipo){ const r = lkDadosRel(v);
+  const nomeArq = `Ficha do link - ${r.l.nome}`.replace(/[\\/:*?"<>|]/g, "-");
+  if(tipo === "xls") return lkExcel(r, nomeArq);
+  const cel = d => d ? `<td>${esc(d.nome)}</td><td class="c" style="${d.est ? `background:${LK_EST[d.est].bg};color:${LK_EST[d.est].fg};font-weight:700` : ""}">${lkSit(d)}</td><td class="c">${d.ass ? "Sim" : ""}</td>` : `<td></td><td></td><td></td>`;
+  let box = document.getElementById("lkImp"); if(!box){ box = document.createElement("div"); box.id = "lkImp"; document.body.appendChild(box); }
+  box.innerHTML = `<div class="lkdoc"><table class="lkcabdoc"><tr><td rowspan="4" style="width:42mm"><img src="${LOGO}" style="width:38mm"></td><td class="t" colspan="2">PLANEJAMENTO DE PROJETO · LINK DE ENTREGA</td></tr>
+    <tr><td><b>Nome:</b> ${esc(r.l.nome)}</td><td><b>Órgão:</b> ${esc(r.cab[3][1])}</td></tr><tr><td><b>Endereço:</b> ${esc(r.cab[1][1])}</td><td><b>Área:</b> ${esc(r.cab[2][1])}</td></tr>
+    <tr><td><b>Prioridade:</b> ${esc(r.l.prioridade)}</td><td><b>Recebido:</b> ${r.cab[5][1]} · <b>Entregue:</b> ${r.cab[6][1]}</td></tr></table>
+    <div class="res"><b>Link:</b> ${esc(r.l.url || "—")}</div><div class="res"><b>Situação:</b> ${esc(r.resumo)}</div>
+    <div class="res"><b>Legenda:</b> X Não tem · DEV Em desenvolvimento · REV Em revisão · CC Concluído · Assinado: Sim</div>
+    <table class="lkdt"><thead><tr><th>Disciplina</th><th class="c">Situação</th><th class="c">Assinado</th><th class="sp"></th><th>Disciplina</th><th class="c">Situação</th><th class="c">Assinado</th></tr></thead>
+     <tbody>${r.esq.map((d, i) => `<tr>${cel(d)}<td class="sp"></td>${cel(r.dir[i])}</tr>`).join("")}</tbody></table>
+    ${r.revs.length ? `<h4 class="lkdh">Revisões</h4><table class="lkdt"><thead><tr><th>Disciplina</th><th>Revisão</th>${r.comNota ? "<th>Nota / justificativa</th>" : ""}</tr></thead><tbody>
+     ${r.revs.map(rv => (rv.anot && r.comNota ? `<tr><td colspan="3" class="an"><b>${esc(rv.nome)} · ${lkDt(rv.data)}:</b> ${esc(rv.anot)}</td></tr>` : "") + rv.itens.map(it => `<tr><td>${esc(it.nome)}</td><td style="white-space:nowrap">${esc(rv.nome)} · ${lkDt(rv.data)}</td>${r.comNota ? `<td>${esc(it.nota || "—")}</td>` : ""}</tr>`).join("")).join("")}</tbody></table>` : ""}
+    <div class="ass">Emissão: ${r.emissao}<br><b>${esc(r.emissor)}</b><br>Ribeiro Lopes Consultoria e Serviços</div></div>`;
+  document.body.classList.add("imp-links");
+  const volta = () => { document.body.classList.remove("imp-links"); window.removeEventListener("afterprint", volta); };
+  window.addEventListener("afterprint", volta); setTimeout(() => window.print(), 300);
+}
+async function lkExcel(r, nomeArq){
+  let logo = null; try { const b = await (await fetch(LOGO.startsWith("data:") ? LOGO : new URL(LOGO, location.href).href)).arrayBuffer(); logo = new Uint8Array(b); } catch(e) {}
+  const S = {n:0, b:1, t:2, h:3, c:4, sub:5, an:6, dev:7, rev:8, cc:9, na:10, vz:11, cen:12, hc:13};
+  const L = [], M = [], alt = {}, add = (cel, h) => { L.push(cel); if(h) alt[L.length - 1] = h; return L.length; };
+  add([{v:""},{v:"PLANEJAMENTO DE PROJETO · LINK DE ENTREGA", s:S.t}], 28); M.push("B1:G1");
+  add([{v:""},{v:`Nome: ${r.l.nome}`, s:S.sub},{},{},{v:`Órgão: ${r.cab[3][1]}`, s:S.sub}], 17); M.push("B2:D2", "E2:G2");
+  add([{v:""},{v:`Endereço: ${r.cab[1][1]}`, s:S.sub},{},{},{v:`Área: ${r.cab[2][1]}`, s:S.sub}], 17); M.push("B3:D3", "E3:G3");
+  add([{v:""},{v:`Prioridade: ${r.l.prioridade}`, s:S.sub},{},{},{v:`Recebido: ${r.cab[5][1]} · Entregue: ${r.cab[6][1]}`, s:S.sub}], 17); M.push("B4:D4", "E4:G4");
+  add([]); let n = add([{v:`Link: ${r.l.url || "—"}`}]); M.push(`A${n}:G${n}`);
+  n = add([{v:`Situação: ${r.resumo}`, s:S.b}]); M.push(`A${n}:G${n}`);
+  n = add([{v:"Legenda: X Não tem · DEV Em desenvolvimento · REV Em revisão · CC Concluído · Assinado: Sim"}]); M.push(`A${n}:G${n}`); add([]);
+  add(["Disciplina","Situação","Assinado","","Disciplina","Situação","Assinado"].map((v, i) => ({v, s: i === 3 ? S.n : (i % 4 === 0 ? S.h : S.hc)})), 20);
+  const cel = d => d ? [{v:d.nome, s:S.c}, {v:lkSit(d), s:d.est ? S[d.est] : S.vz}, {v:d.ass ? "Sim" : "", s:S.cen}] : [{v:""},{v:""},{v:""}];
+  r.esq.forEach((d, i) => add([...cel(d), {v:""}, ...cel(r.dir[i])], 18));
+  if(r.revs.length){ add([]); n = add([{v:"Revisões", s:S.b}]); M.push(`A${n}:G${n}`);
+    n = add([{v:"Disciplina", s:S.h},{v:"Revisão", s:S.h},{v:"", s:S.h}].concat(r.comNota ? [{v:"Nota / justificativa", s:S.h},{v:"",s:S.h},{v:"",s:S.h},{v:"",s:S.h}] : []), 20);
+    M.push(`B${n}:C${n}`); if(r.comNota) M.push(`D${n}:G${n}`);
+    r.revs.forEach(rv => { if(rv.anot && r.comNota){ n = add([{v:`${rv.nome} · ${lkDt(rv.data)}: ${rv.anot}`, s:S.an}].concat(Array(6).fill({v:"", s:S.an})), Math.max(18, 14 * Math.ceil(rv.anot.length / 95) + 4)); M.push(`A${n}:G${n}`); }
+      rv.itens.forEach(it => { const h = r.comNota ? Math.max(18, 13 * Math.ceil((it.nota || "—").length / 58) + 5) : 18;
+        n = add([{v:it.nome, s:S.c},{v:`${rv.nome} · ${lkDt(rv.data)}`, s:S.c},{v:"", s:S.c}].concat(r.comNota ? [{v:it.nota || "—", s:S.c},{v:"",s:S.c},{v:"",s:S.c},{v:"",s:S.c}] : []), h);
+        M.push(`B${n}:C${n}`); if(r.comNota) M.push(`D${n}:G${n}`); }); }); }
+  add([]); n = add([{v:`Emissão: ${r.emissao}`}]); M.push(`A${n}:G${n}`); n = add([{v:r.emissor, s:S.b}]); M.push(`A${n}:G${n}`); n = add([{v:"Ribeiro Lopes Consultoria e Serviços"}]); M.push(`A${n}:G${n}`);
+  baixarArq(nomeArq + ".xlsx", xlsxRico({nome: "Ficha do link", linhas: L, larg: [34, 11, 10, 2, 34, 11, 10], mescla: M, alt, logo}));
+}
+function xlsxRico(p){   // planilha com logo, cores, mesclagens e página A4 em pé; células {v, s}
+  const enc = new TextEncoder(), x = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const col = i => { let s = ""; i++; while(i){ const m = (i-1) % 26; s = String.fromCharCode(65+m) + s; i = Math.floor((i-1)/26); } return s; };
+  const linhas = p.linhas.map((l, r) => `<row r="${r+1}"${p.alt[r] ? ` ht="${p.alt[r]}" customHeight="1"` : ""}>` + l.map((c, i) => { c = c || {}; const ref = col(i) + (r+1), s = c.s || 0, v = c.v ?? "";
+      return typeof v === "number" ? `<c r="${ref}" s="${s}"><v>${v}</v></c>` : `<c r="${ref}" t="inlineStr" s="${s}"><is><t xml:space="preserve">${x(v)}</t></is></c>`; }).join("") + `</row>`).join("");
+  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews>`
+    + `<cols>${p.larg.map((w,i) => `<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${linhas}</sheetData>`
+    + (p.mescla.length ? `<mergeCells count="${p.mescla.length}">${p.mescla.map(m => `<mergeCell ref="${m}"/>`).join("")}</mergeCells>` : "")
+    + `<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/>${p.logo ? `<drawing r:id="rId1"/>` : ""}</worksheet>`;
+  const bd = `borderId="1" applyBorder="1"`, ce = `<alignment horizontal="center" vertical="center"/>`;
+  const estilos = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+   <fonts count="8"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><name val="Arial"/></font><font><b/><sz val="14"/><color rgb="FF24527A"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><sz val="10"/><color rgb="FF22303A"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FF22303A"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FF22303A"/><name val="Arial"/></font></fonts>
+   <fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF24527A"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF4F7F9"/></patternFill></fill>
+    ${["dev","rev","cc","na"].map(k => `<fill><patternFill patternType="solid"><fgColor rgb="FF${LK_EST[k].bg.slice(1)}"/></patternFill></fill>`).join("")}</fills>
+   <borders count="2"><border/><border><left style="thin"><color rgb="FFC3CAD0"/></left><right style="thin"><color rgb="FFC3CAD0"/></right><top style="thin"><color rgb="FFC3CAD0"/></top><bottom style="thin"><color rgb="FFC3CAD0"/></bottom></border></borders>
+   <cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="14">
+    <xf fontId="0"/><xf fontId="1" applyFont="1"/><xf fontId="2" applyFont="1"><alignment vertical="center"/></xf>
+    <xf fontId="3" fillId="2" ${bd} applyFont="1" applyFill="1"><alignment vertical="center" wrapText="1"/></xf>
+    <xf fontId="0" ${bd}><alignment vertical="center" wrapText="1"/></xf>
+    <xf fontId="4" applyFont="1"><alignment vertical="center"/></xf>
+    <xf fontId="0" fillId="3" ${bd} applyFill="1"><alignment vertical="top" wrapText="1"/></xf>
+    ${["dev","rev","cc","na"].map((k, i) => `<xf fontId="${LK_EST[k].fg === "#FFFFFF" ? 6 : 7}" fillId="${4 + i}" ${bd} applyFont="1" applyFill="1">${ce}</xf>`).join("")}
+    <xf fontId="0" ${bd}>${ce}</xf><xf fontId="0" ${bd}>${ce}</xf>
+    <xf fontId="3" fillId="2" ${bd} applyFont="1" applyFill="1">${ce}</xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const ct = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/>`
+    + `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`
+    + (p.logo ? `<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>` : "") + `</Types>`;
+  const emu = v => Math.round(v * 9525);
+  const drawing = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">`
+    + `<xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>${emu(6)}</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>${emu(4)}</xdr:rowOff></xdr:from><xdr:ext cx="${emu(118)}" cy="${emu(70)}"/>`
+    + `<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="Logo"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${emu(118)}" cy="${emu(70)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>`;
+  const rel = (id, tipo, alvo) => `<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/${tipo}" Target="${alvo}"/>`;
+  const rels = t => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${t}</Relationships>`;
+  const arqs = [["[Content_Types].xml", ct], ["_rels/.rels", rels(rel("rId1", "officeDocument", "xl/workbook.xml"))],
+   ["xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${x(p.nome)}" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+   ["xl/_rels/workbook.xml.rels", rels(rel("rId1", "worksheet", "worksheets/sheet1.xml") + rel("rId2", "styles", "styles.xml"))],
+   ["xl/styles.xml", estilos], ["xl/worksheets/sheet1.xml", sheet]].map(([nome, t]) => ({nome, dados: enc.encode(t)}));
+  if(p.logo){ arqs.push({nome: "xl/worksheets/_rels/sheet1.xml.rels", dados: enc.encode(rels(rel("rId1", "drawing", "../drawings/drawing1.xml")))},
+    {nome: "xl/drawings/drawing1.xml", dados: enc.encode(drawing)}, {nome: "xl/drawings/_rels/drawing1.xml.rels", dados: enc.encode(rels(rel("rId1", "image", "../media/image1.jpeg")))},
+    {nome: "xl/media/image1.jpeg", dados: p.logo}); }
+  return zipar(arqs);
 }
 
 // ---------------------------------------------------------------- eventos
@@ -1720,6 +2871,7 @@ async function entrar(){
 }
 document.getElementById("entrar").onclick = entrar;
 document.getElementById("senha").onkeydown = e => { if(e.key === "Enter") entrar(); };
+document.getElementById("bRec").onclick = () => { const a = document.getElementById("app"); a.classList.toggle("recolhido"); try { localStorage.setItem("rl_menu_rec", a.classList.contains("recolhido") ? "1" : "0"); } catch(e) {} };
 document.getElementById("bSair").onclick = () => { try{ sessionStorage.removeItem("rlp"); }catch(e){} location.reload(); };
 document.getElementById("bAtu").onclick = async () => { const b = document.getElementById("bAtu"); b.textContent = "…";
   try { await carregar(SENHA); telaApp(); } catch(e) { alert(e.message); } b.textContent = "↻ Atualizar"; };
