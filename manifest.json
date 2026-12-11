@@ -1,7 +1,7 @@
 {
- "name": "RL Demandas",
- "short_name": "RL Demandas",
- "description": "Painel online do RL Demandas (só leitura)",
+ "name": "RL Demandas Web",
+ "short_name": "RL Demandas Web",
+ "description": "RL Demandas Web: painel online do RL Demandas (só leitura)",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
